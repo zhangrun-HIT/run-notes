@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NavRL｜论文笔记 · 润的知识库</title>
+<link rel="stylesheet" href="../../ui/site.css"><link rel="stylesheet" href="../../ui/katex/katex.min.css">
+<script src="../../ui/site.js" defer></script></head>
+<body data-base="../../"><a class="skip" href="#main">跳到正文</a>
+<header class="topbar"><button class="nav-toggle" type="button" aria-expanded="false">目录</button><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">润</span><span>润的知识库</span></a>
+<button class="search-open" type="button">搜索笔记 <kbd>Ctrl K</kbd></button><button class="theme" type="button" aria-label="切换浅色或深色主题">主题</button></header>
+<div class="frame"><aside class="sidebar" aria-label="知识库目录"><div class="side-heading"><strong>知识库目录</strong><span>210 篇</span></div><nav><ul><li><details ><summary>00-Index</summary><ul><li><details ><summary>任务与计划</summary><ul><li class="tree-leaf"><a href="../../notes/bb4105ce7b7e7a5ba6e4/">紧急事件</a></li><li class="tree-leaf"><a href="../../notes/6e52d87f5f551c8291be/">近期待办</a></li><li class="tree-leaf"><a href="../../notes/02f70b884df0e81ea308/">任务与计划</a></li><li class="tree-leaf"><a href="../../notes/ddc6bd9ff5fa3b12fcbe/">学习计划</a></li><li class="tree-leaf"><a href="../../notes/a0988c8c964ed7a70a5c/">已完成</a></li><li class="tree-leaf"><a href="../../notes/728c28c45fcd479bc288/">长期待办</a></li></ul></details></li><li><details ><summary>daily note</summary><ul><li class="tree-leaf"><a href="../../notes/1df064ca8af5e64ae6cd/">2025-05-05</a></li><li class="tree-leaf"><a href="../../notes/90fa19101e1841d573c4/">2025-05-06</a></li><li class="tree-leaf"><a href="../../notes/f57417b94214de9f7ea8/">2025-05-14</a></li><li class="tree-leaf"><a href="../../notes/0080aa393e526c46f3f1/">2025-05-15</a></li><li class="tree-leaf"><a href="../../notes/d8ac593f852e13672e3d/">2025-05-16</a></li><li class="tree-leaf"><a href="../../notes/ee119e4ae8a0ffee53b0/">2025-05-17</a></li><li class="tree-leaf"><a href="../../notes/693d2e30047f5fe1c83f/">2025-05-19</a></li><li class="tree-leaf"><a href="../../notes/55deda4bdef101af606b/">2025-05-22</a></li><li class="tree-leaf"><a href="../../notes/11536cf7a240bd36fae2/">2025-05-26</a></li><li class="tree-leaf"><a href="../../notes/9a4b2f744c777bc2ceb1/">2025-05-27</a></li><li class="tree-leaf"><a href="../../notes/0f416964509c35a18e25/">2025-05-28</a></li><li class="tree-leaf"><a href="../../notes/66e0437dc8f282e1a6ae/">2025-05-29</a></li><li class="tree-leaf"><a href="../../notes/dfecdd9ecd13b9c4eee9/">2025-05-30</a></li><li class="tree-leaf"><a href="../../notes/eb4dee20adedaf0f6891/">2025-05-31</a></li><li class="tree-leaf"><a href="../../notes/0c20a66ae138faad66fe/">2025-06-01</a></li><li class="tree-leaf"><a href="../../notes/bd9dfff2dcd9d69ab7de/">2025-06-02</a></li><li class="tree-leaf"><a href="../../notes/d0de05079b4a90811ef4/">2025-06-03</a></li><li class="tree-leaf"><a href="../../notes/b22ce32a757e3b6421c5/">2025-06-04</a></li><li class="tree-leaf"><a href="../../notes/0449faf92bd36c644957/">2025-06-05</a></li><li class="tree-leaf"><a href="../../notes/f3481f3a6a0761e9d0fc/">2025-06-06</a></li><li class="tree-leaf"><a href="../../notes/91431c66bd9a248da9dd/">2025-06-08</a></li><li class="tree-leaf"><a href="../../notes/d4df440136db2341ab9a/">2025-06-22</a></li><li class="tree-leaf"><a href="../../notes/ea8829b46466e5079ca1/">2025-06-24</a></li><li class="tree-leaf"><a href="../../notes/8d09770769230daa26d5/">2025-06-25</a></li><li class="tree-leaf"><a href="../../notes/051c103ae88d239de137/">2025-07-07</a></li><li class="tree-leaf"><a href="../../notes/61baae47883a34e7807e/">2025-07-10</a></li><li class="tree-leaf"><a href="../../notes/3493d2fa8bc31cd965a3/">2025-07-15</a></li><li class="tree-leaf"><a href="../../notes/cc596ebb6129984d463f/">2025-07-16</a></li><li class="tree-leaf"><a href="../../notes/5bee65d8a909e5845d41/">2025-07-29</a></li><li class="tree-leaf"><a href="../../notes/2416ccbb197e7fdc985d/">2026-02-06</a></li><li class="tree-leaf"><a href="../../notes/f78bd3ba67ae882269f1/">2026-02-08</a></li><li class="tree-leaf"><a href="../../notes/11aba9164f265da89823/">2026-02-09</a></li><li class="tree-leaf"><a href="../../notes/e4cf0c8f916ae2aa74a5/">2026-02-10</a></li><li class="tree-leaf"><a href="../../notes/caa679f8fd1b3598a4aa/">2026-02-11</a></li><li class="tree-leaf"><a href="../../notes/0ce52707652cd71d40ce/">2026-03-02</a></li><li class="tree-leaf"><a href="../../notes/cbf547a48a6d06dfcee7/">2026-12-05</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/69d0fd8d7a04053183f5/">日记与月历</a></li><li class="tree-leaf"><a href="../../notes/470ea3446427a6bf3d62/">润的知识库</a></li><li class="tree-leaf"><a href="../../notes/9406f847a95e9e899ec9/">收件箱</a></li><li class="tree-leaf"><a href="../../notes/b9f5ae4fffed0f8bc80d/">语雀导入索引</a></li></ul></details></li><li><details open><summary>01-科研</summary><ul><li><details ><summary>比赛与构想</summary><ul><li class="tree-leaf"><a href="../../notes/3ea97bce1871b1c669fb/">比赛</a></li></ul></details></li><li><details ><summary>代码与实验</summary><ul><li class="tree-leaf"><a href="../../notes/d986e86666a404527af0/">动捕数据转换成里程计</a></li><li class="tree-leaf"><a href="../../notes/4136d200a2aecfb3016a/">无标题文档</a></li><li class="tree-leaf"><a href="../../notes/d76781ac0634c95dfb64/">BUG解决</a></li><li class="tree-leaf"><a href="../../notes/8b9b4c3ab361f4e500b6/">px4ctrl</a></li></ul></details></li><li><details ><summary>汇报</summary><ul><li class="tree-leaf"><a href="../../notes/bd6f5642087a212e0922/">260917无人机会</a></li><li class="tree-leaf"><a href="../../notes/95933c37cbe87ebf78a1/">261021无人机会</a></li></ul></details></li><li><details open><summary>论文</summary><ul><li><details ><summary>VINS-Mono</summary><ul><li class="tree-leaf"><a href="../../notes/5585860037c1b3d0d61e/">论文理解</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/0a692c22f2907ba99fb6/">（上交单目光流端到端）Seeing Through Pixel Motion  Learning Obstacle  Avoidance From Optical Flo</a></li><li class="tree-leaf"><a href="../../notes/775dbe24533289956658/">（上交端到端）Learning vision-based agile flight via differentiable physics</a></li><li class="tree-leaf"><a href="../../notes/7158db0820c50dbd5da0/">26-06-02阅读计划</a></li><li class="tree-leaf"><a href="../../notes/3785a84c4025799f6176/">开题</a></li><li class="tree-leaf"><a href="../../notes/cb2a971fc4cced0050f6/">论文</a></li><li class="tree-leaf"><a href="../../notes/256d5bb9799658fdd579/">我的IDEA／研电赛</a></li><li class="tree-leaf"><a href="../../notes/cc1bde64dbea537d7377/">Fast-Planner</a></li><li class="tree-leaf"><a href="../../notes/f14f809d5a84d2b1838b/">Minimum Snap Trajectory Generation and Control for Quadrotors</a></li><li class="tree-leaf"><a aria-current="page" href="../../notes/6b4eac55cb17a483fe8c/">NavRL｜论文笔记</a></li></ul></details></li><li><details ><summary>项目</summary><ul><li><details ><summary>FastDrone-XI35</summary><ul><li><details ><summary>飞机组装流程</summary><ul><li class="tree-leaf"><a href="../../notes/3d64d3b00a6790295756/">20260903无人机目前需要做的工作</a></li><li class="tree-leaf"><a href="../../notes/c3aea9f14e230852aaa4/">飞机零件</a></li><li class="tree-leaf"><a href="../../notes/f675fe5ad3d47722b4c2/">飞机组装流程</a></li><li class="tree-leaf"><a href="../../notes/c700e204be24bb4c5335/">fastdrone-XI35整机零件</a></li><li class="tree-leaf"><a href="../../notes/7f8b7fb7eaa82d0d75c0/">PX4</a></li></ul></details></li><li><details ><summary>维护</summary><ul><li class="tree-leaf"><a href="../../notes/2741561776b7babca917/">飞控配置</a></li><li class="tree-leaf"><a href="../../notes/7c847e7940abc503e26e/">飞控ulog日志解析</a></li></ul></details></li><li><details ><summary>PX4的tof光流</summary><ul><li class="tree-leaf"><a href="../../notes/22c69b92fd87ee7a638b/">orin10的相机IMU联合设计</a></li><li class="tree-leaf"><a href="../../notes/876553d9089faa42f358/">PX4的tof光流</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/cc47d0c9a7498816fcf8/">标定</a></li><li class="tree-leaf"><a href="../../notes/4e772dd5953563b1a155/">飞行过程中Orin与PX4通信频率下降问题排查记录</a></li><li class="tree-leaf"><a href="../../notes/4bdce99e95817c5d3396/">结构</a></li><li class="tree-leaf"><a href="../../notes/06f0ffdf92a0954d622f/">无人机整体架构</a></li><li class="tree-leaf"><a href="../../notes/32f25b8073b175da1e95/">FastDrone-XI35</a></li><li class="tree-leaf"><a href="../../notes/9a60823352ce1bab5120/">flyctrl重构</a></li><li class="tree-leaf"><a href="../../notes/06e65f8f4657dee8fe00/">orin NX开启高性能模式</a></li><li class="tree-leaf"><a href="../../notes/6501e6864dfd69562d5c/">orin-lidar-01控制架构调整对比</a></li><li class="tree-leaf"><a href="../../notes/3bfd06889d2abe3dcb65/">orin局域网</a></li></ul></details></li><li><details ><summary>NavRL</summary><ul><li class="tree-leaf"><a href="../../notes/3371081e27946ef0a4ad/">NavRL｜部署与训练</a></li></ul></details></li><li><details ><summary>VLN视觉语言导航</summary><ul><li><details open><summary>论文</summary><ul><li class="tree-leaf"><a href="../../notes/82672c5b23b21991e0b0/">AwareVLN  Reasoning with Self-awareness for Vision-Language Navigation</a></li><li class="tree-leaf"><a href="../../notes/54e3200750c44b4a2fbf/">LightNav-0  Eliciting VLM Spatial Intelligence  for Generalist Embodied Navigation</a></li><li class="tree-leaf"><a href="../../notes/b79329a5b1a7939098a0/">StreamVLN  Streaming Vision-and-Language Navigation via SlowFast Context Modeling</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/abb69cfaed8305e1979a/">orin AGX 64GB</a></li><li class="tree-leaf"><a href="../../notes/7ea4fb46f058497e0407/">VLN视觉语言导航</a></li></ul></details></li><li><details ><summary>YOPO</summary><ul><li class="tree-leaf"><a href="../../notes/39d11d55e7f619bca2ce/">改进</a></li><li class="tree-leaf"><a href="../../notes/facaf1b4eb32f4f622e4/">controller</a></li><li class="tree-leaf"><a href="../../notes/6d236528ff6588cff9c2/">simulator</a></li><li class="tree-leaf"><a href="../../notes/5e8fdf8488ce24983450/">YOPO</a></li><li class="tree-leaf"><a href="../../notes/29624996312f5ff070a3/">YOPO｜研究与实现</a></li><li class="tree-leaf"><a href="../../notes/946b8139f805c3b1cebe/">YOPO的部署</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/bc696876570d7aa2b424/">项目</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/ef6ec9c4f443dd927c30/">01-科研</a></li></ul></details></li><li><details ><summary>02-工程手册</summary><ul><li><details ><summary>电脑与开发环境</summary><ul><li><details ><summary>Docker</summary><ul><li class="tree-leaf"><a href="../../notes/576815181418c343ebd8/">docker命令</a></li></ul></details></li><li><details ><summary>obsidian多平台配置</summary><ul><li><details ><summary>ipad</summary><ul><li class="tree-leaf"><a href="../../notes/7aa24d578e08a624679f/">ipad上的ssh和git</a></li></ul></details></li><li><details ><summary>win</summary><ul><li class="tree-leaf"><a href="../../notes/5f93027a8cb4eeda7ce8/">windows平台</a></li></ul></details></li></ul></details></li><li><details ><summary>ubuntu</summary><ul><li class="tree-leaf"><a href="../../notes/95f9c348b70d6f4aa557/">移动硬盘ubuntu</a></li><li class="tree-leaf"><a href="../../notes/3163303d9cf8fab6dfbd/">ubuntu24安装搜狗输入法</a></li><li class="tree-leaf"><a href="../../notes/a5b8d3bdba42b1157d42/">ubuntu安装的edge是英文的(系统英文)</a></li><li class="tree-leaf"><a href="../../notes/38aca77c1f0ef5c92b27/">ubuntu解压</a></li><li class="tree-leaf"><a href="../../notes/8eb709748da8da694a97/">ubuntu添加字体</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/bffc80588a233dc114e1/">安装cmake</a></li><li class="tree-leaf"><a href="../../notes/db0938c3e510c37c9dfd/">代理拉取必须使用特殊请求头</a></li><li class="tree-leaf"><a href="../../notes/b00c97caf028b9a782e3/">电脑配置</a></li><li class="tree-leaf"><a href="../../notes/825848aabdec7e1f9eb5/">电脑与开发环境</a></li><li class="tree-leaf"><a href="../../notes/4943c603d2e236f9ba3a/">更新软件包时域名解析失败</a></li><li class="tree-leaf"><a href="../../notes/4d2dfb6d6adbd0a3ae92/">凭据保存说明</a></li><li class="tree-leaf"><a href="../../notes/6aa401f420afa25f79e8/">ceres卸载与降级安装</a></li><li class="tree-leaf"><a href="../../notes/15304077569e72192409/">free vpn</a></li><li class="tree-leaf"><a href="../../notes/682675116863e55f80e0/">git技巧</a></li><li class="tree-leaf"><a href="../../notes/6e3c89a4263d73d16d43/">git配置</a></li><li class="tree-leaf"><a href="../../notes/fc2de01430bb22d35321/">git清除缓存（重写gitignore）</a></li><li class="tree-leaf"><a href="../../notes/a4ec286ffe23c88e5c0c/">GitHub 凭据保存说明</a></li><li class="tree-leaf"><a href="../../notes/6e1d9e71c0653f61979d/">github使用Https方式上传代码需要Token</a></li><li class="tree-leaf"><a href="../../notes/f734e7b3f1c0481f9ead/">python3安装</a></li><li class="tree-leaf"><a href="../../notes/133511f687a76477a63f/">ubuntu环境变量</a></li><li class="tree-leaf"><a href="../../notes/c8a65ee1186beb1732b5/">ubuntu网易云音乐</a></li><li class="tree-leaf"><a href="../../notes/36e038436eb12651e9f5/">windows共享vpn到局域网设备(ios&amp;ipad)</a></li></ul></details></li><li><details ><summary>设备与飞控</summary><ul><li class="tree-leaf"><a href="../../notes/ffee3c8b271edf51d0b4/">设备与飞控</a></li><li class="tree-leaf"><a href="../../notes/54c70858283a39e626eb/">livox mid360</a></li><li class="tree-leaf"><a href="../../notes/f88d0654957e5f915e20/">rk3588-openeuler适配fastlivo2</a></li></ul></details></li><li><details ><summary>实验室设备</summary><ul><li class="tree-leaf"><a href="../../notes/7a08e8d1763bbec23438/">动作捕捉系统</a></li><li class="tree-leaf"><a href="../../notes/531f14d24014c337ab09/">服务器管理和使用指南</a></li><li class="tree-leaf"><a href="../../notes/d39b73d081c44b965802/">购买耗材</a></li><li class="tree-leaf"><a href="../../notes/a98775d03da95671f215/">实验室设备</a></li><li class="tree-leaf"><a href="../../notes/24e99d339ae30180e77d/">小米路由器AX6000配置OpenWRT</a></li><li class="tree-leaf"><a href="../../notes/c366dd559d8a98287f8b/">新进实验室必知事项</a></li><li class="tree-leaf"><a href="../../notes/e82c9808438a019d887c/">Bamboo Lab 3D 打印机简明操作</a></li></ul></details></li><li><details ><summary>ROS与仿真</summary><ul><li><details ><summary>仿真器</summary><ul><li><details ><summary>isaac-sim</summary><ul><li><details ><summary>xtdrone</summary><ul><li class="tree-leaf"><a href="../../notes/573224d29ec529a9b112/">px4问题</a></li><li class="tree-leaf"><a href="../../notes/72078eb25b5516d5d1b7/">xtdrone</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/774bbdc6d22f0ae868ec/">isaac-sim</a></li><li class="tree-leaf"><a href="../../notes/415c4ba830329bfe967d/">isaac-sim-6.0.0仿真环境</a></li><li class="tree-leaf"><a href="../../notes/3a1084185bdca52b1b6c/">omniDrones-isaac-sim-5.1.0</a></li><li class="tree-leaf"><a href="../../notes/394eabef29ea36584664/">ros1、ros2通信桥</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/e51ab59daf74c93b9981/">仿真器</a></li><li class="tree-leaf"><a href="../../notes/92cc37e906f8f87d77dc/">isaac安装</a></li><li class="tree-leaf"><a href="../../notes/996b9c808244ddb78ea5/">XTDrone所有模型总览</a></li></ul></details></li><li><details ><summary>ROS</summary><ul><li><details ><summary>ROS</summary><ul><li class="tree-leaf"><a href="../../notes/df99a9f547922bcf41a9/">ROS的catkin_make机制</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/6cbab9c03da644ec4fbd/">ROS2配置</a></li></ul></details></li></ul></details></li><li class="tree-leaf"><a href="../../notes/9fb6ba46632ca16c633b/">02-工程手册</a></li></ul></details></li><li><details ><summary>03-学习与资料</summary><ul><li><details ><summary>课程</summary><ul><li class="tree-leaf"><a href="../../notes/2f9fa596fa12cc8f8aba/">多传感器数据融合讨论</a></li></ul></details></li><li><details ><summary>深蓝 VIO</summary><ul><li><details ><summary>ch01_overview</summary><ul><li class="tree-leaf"><a href="../../notes/4ea21d448b34a69f26ed/">README</a></li></ul></details></li><li><details ><summary>ch02_imu</summary><ul><li class="tree-leaf"><a href="../../notes/ae259e6e3d73c71c4bd6/">README</a></li></ul></details></li><li><details ><summary>ch03_vi_fusion</summary><ul><li><details ><summary>code_curve_fitting_LM</summary><ul><li class="tree-leaf"><a href="../../notes/bca9cf37136c6146d745/">README</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/843fccf11d927b01f3ba/">README</a></li></ul></details></li><li><details ><summary>ch04_vio_observability_consistency</summary><ul><li><details ><summary>code_nullspace_test</summary><ul><li class="tree-leaf"><a href="../../notes/26fbc1fa2f9d4dab3664/">README</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/ee749746c54a3a9aaa29/">README</a></li></ul></details></li><li><details ><summary>ch05_backend_optimization</summary><ul><li><details ><summary>code_ba_schur</summary><ul><li class="tree-leaf"><a href="../../notes/a0c6ce7f19ee394db1d7/">readme</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/46dd8ab485d12d15accf/">README</a></li></ul></details></li><li><details ><summary>ch06_visual_frontend</summary><ul><li class="tree-leaf"><a href="../../notes/564936619812539b7b6b/">README</a></li></ul></details></li><li><details ><summary>ch07_vins_init</summary><ul><li><details ><summary>code_vins_sys</summary><ul><li class="tree-leaf"><a href="../../notes/3b78dfb7a4b84d5e9f37/">README</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/a506813cc0896fa3c3ed/">README</a></li></ul></details></li><li><details ><summary>ch08_vins_summary</summary><ul><li class="tree-leaf"><a href="../../notes/f0fd512243d7d1c5e4c8/">README</a></li></ul></details></li><li><details ><summary>final</summary><ul><li><details ><summary>code_vins_sys</summary><ul><li class="tree-leaf"><a href="../../notes/04995c132ebae1ddedde/">README</a></li></ul></details></li></ul></details></li><li class="tree-leaf"><a href="../../notes/f5cd94b5c095de3ad5e3/">README</a></li></ul></details></li><li><details ><summary>专题</summary><ul><li><details ><summary>强化学习</summary><ul><li class="tree-leaf"><a href="../../notes/8cda2ed30363c4dc216a/">贝尔曼方程</a></li><li class="tree-leaf"><a href="../../notes/9a2c9c9bd3a403441367/">强化学习</a></li></ul></details></li><li><details ><summary>VLA入门</summary><ul><li class="tree-leaf"><a href="../../notes/18f895536dad088f1f32/">open pi</a></li><li class="tree-leaf"><a href="../../notes/6a56293128e375775f27/">pi0</a></li><li class="tree-leaf"><a href="../../notes/fbceba910225a21c1993/">VLA入门</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/50b09a3650c67443e463/">NMS非极大值抑制</a></li></ul></details></li><li><details ><summary>PDF书籍</summary><ul><li><details ><summary>slam-14</summary><ul><li class="tree-leaf"><a href="../../notes/9a81c6ba7e99e1dcf1dc/">README</a></li></ul></details></li></ul></details></li><li><details ><summary>SLAM</summary><ul><li><details ><summary>book</summary><ul><li class="tree-leaf"><a href="../../notes/101acca7fa1f88d5f31b/">2初始SLAM</a></li><li class="tree-leaf"><a href="../../notes/67d3bad9797fb0e4792f/">3三维空间刚体运动</a></li><li class="tree-leaf"><a href="../../notes/9fed5ac55a490bcfb8b1/">4李群和李代数</a></li><li class="tree-leaf"><a href="../../notes/9edea0640bcb1ab1e78f/">5相机与图像</a></li><li class="tree-leaf"><a href="../../notes/a9a1802cfd20bc43dcc1/">6非线性优化</a></li><li class="tree-leaf"><a href="../../notes/db207a7654c0a62da235/">7视觉里程计</a></li><li class="tree-leaf"><a href="../../notes/8041cab8115a3d9c9319/">9后端1</a></li><li class="tree-leaf"><a href="../../notes/baefadafede02b82e0de/">SLAM问题</a></li></ul></details></li><li><details ><summary>tempFile</summary><ul><li><details ><summary>Lecture Note</summary><ul><li class="tree-leaf"><a href="../../notes/7179cb611d77fc67825d/">L2-annotate</a></li></ul></details></li></ul></details></li></ul></details></li><li class="tree-leaf"><a href="../../notes/6c567c6d5250a0baa0d2/">03-学习与资料</a></li></ul></details></li><li><details ><summary>04-生活</summary><ul><li><details ><summary>出行</summary><ul><li><details ><summary>长沙广州珠海澳门深圳香港</summary><ul><li class="tree-leaf"><a href="../../notes/097e4bf0bca87f215117/">香港</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/44920f8af2c42a39f696/">25-4-22需带物品</a></li></ul></details></li><li><details ><summary>感悟</summary><ul><li class="tree-leaf"><a href="../../notes/e04f7aa23b922a7bfa96/">成熟</a></li></ul></details></li><li><details ><summary>健康</summary><ul><li class="tree-leaf"><a href="../../notes/b8f0f27cf9999cca61d2/">看病</a></li></ul></details></li><li><details ><summary>健身</summary><ul><li class="tree-leaf"><a href="../../notes/60c5d1a9718e30038c8c/">肱骨前移专项训练</a></li><li class="tree-leaf"><a href="../../notes/f61115f38a6c83b862ca/">拉伸</a></li><li class="tree-leaf"><a href="../../notes/7284054e9bf194361051/">热身</a></li><li class="tree-leaf"><a href="../../notes/edbd5c21c105980bbcda/">day1 背</a></li><li class="tree-leaf"><a href="../../notes/737461e4c93009f42082/">day2 胸</a></li><li class="tree-leaf"><a href="../../notes/6b1db4f49ba3d2857194/">day3 腿</a></li></ul></details></li><li><details ><summary>日常</summary><ul><li class="tree-leaf"><a href="../../notes/032937c49bfec2751ca9/">从磐石让赵文宇帮忙邮寄的东西</a></li><li class="tree-leaf"><a href="../../notes/5fc2754227b5c8f0fb5b/">发票</a></li><li class="tree-leaf"><a href="../../notes/aaa724c7c977afcf976e/">语雀每日记录</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/2a79fbe3d9e925fafd13/">04-生活</a></li><li class="tree-leaf"><a href="../../notes/b1fa01f5286e6e0928a3/">健身计划安排</a></li></ul></details></li><li><details ><summary>90-归档</summary><ul><li><details ><summary>哈工大旧资料</summary><ul><li><details ><summary>笔记</summary><ul><li><details ><summary>哈工大通信复试</summary><ul><li><details ><summary>数字信号处理题库</summary><ul><li class="tree-leaf"><a href="../../notes/55bb036ed2f2799ae44c/">A-1-1</a></li><li class="tree-leaf"><a href="../../notes/dc5f74a913dd1ee1e7a0/">A-1-2</a></li><li class="tree-leaf"><a href="../../notes/9fe63bde1e416e109005/">A-1-3</a></li><li class="tree-leaf"><a href="../../notes/fb00da86a8ff47f3b6a5/">A-1-4</a></li><li class="tree-leaf"><a href="../../notes/b17033ceb5904a10feda/">A-1-5</a></li><li class="tree-leaf"><a href="../../notes/1a262d3bff2b8bf458ab/">A-1-6</a></li><li class="tree-leaf"><a href="../../notes/296822fe3558c20f8e57/">A-1-7</a></li><li class="tree-leaf"><a href="../../notes/0a9535f544f07ba115f1/">A-1-8</a></li><li class="tree-leaf"><a href="../../notes/9dc51acf6c321c11d91c/">A-1-9</a></li><li class="tree-leaf"><a href="../../notes/7fb38b5f670f97af90e9/">A-1-10</a></li><li class="tree-leaf"><a href="../../notes/7ac25c56a670eadd2fd8/">B-1-1</a></li><li class="tree-leaf"><a href="../../notes/ad31d2338d09ac16df16/">B-1-2</a></li><li class="tree-leaf"><a href="../../notes/46bb63428c1273f060f8/">B-1-3</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/c73d2c0b9dcf542fb2da/">2007年</a></li><li class="tree-leaf"><a href="../../notes/2769cd6f4893f6be957b/">工程解决问题能力测试</a></li></ul></details></li></ul></details></li></ul></details></li><li><details ><summary>同步测试</summary><ul><li class="tree-leaf"><a href="../../notes/a2ba5799765c4afd9c86/">Codex-Sync-Check-H35q2l7v</a></li><li class="tree-leaf"><a href="../../notes/710c03db89df100b540e/">Codex-Sync-Reverse-H35q2l7v</a></li></ul></details></li><li><details ><summary>语雀旧资料</summary><ul><li class="tree-leaf"><a href="../../notes/f161385ed9f972d1bb78/">2025奇瑞国际创新大会讲解稿</a></li><li class="tree-leaf"><a href="../../notes/383bb340b6c6f5e06c97/">入党积极分子考试</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/905ff85a7e2076ff63bc/">90-归档</a></li></ul></details></li><li><details ><summary>99-模板与附件</summary><ul><li class="tree-leaf"><a href="../../notes/ba4e262ba3523592d8b3/">99-模板与附件</a></li></ul></details></li></ul></nav></aside>
+<main id="main" tabindex="-1"><div class="reading"><nav class="breadcrumbs" aria-label="当前位置"><a href="../../">知识库</a><span>01-科研</span><span>论文</span></nav>
+<div class="article-title"><h1>NavRL｜论文笔记</h1><button class="copy-link" type="button">复制链接</button></div>
+<article class="content"><h1 id="navrl">NavRL</h1>
+<h1 id="摘要">摘要：</h1>
+<p>使用Proximal Policy Optimization(PPO)算法进行强化学习训练Proximal Policy Optimization，引入一个安全屏障机制，灵感来源于速度障碍（velocity obstacles）,降低神经网络失效风险。使用了Isaac Sim进行并行训练。</p>
+<h1 id="introduction">introduction</h1>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>解决方法</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RL在模拟环境中进行训练，RL在进行仿真到现实过程，会出现问题</td>
+<td>增强方法</td>
+<td>需要额外的训练步骤</td>
+</tr>
+<tr>
+<td></td>
+<td>直接在真实世界训练</td>
+<td>数据效率低</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>使用一个机器人采集数据</td>
+<td>有限的数据多样性</td>
+</tr>
+<tr>
+<td></td>
+<td>缺少并行探索机会</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>提出的方法</th>
+<th>优点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NavRL</td>
+<td>专为动态环境避障设计</td>
+</tr>
+<tr>
+<td></td>
+<td>具有零样本(zero-shot)的仿真到现实迁移能力</td>
+</tr>
+<tr>
+<td></td>
+<td>策略动作安全屏障：使用线性规划对强化学习策略网络的动作输出进行优化，构建了安全屏障机制</td>
+</tr>
+<tr>
+<td></td>
+<td>使用Isaac加快训练收敛</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!note]- 零样本仿真到现实的迁移能力</p>
+<p><strong>零样本仿真到现实迁移</strong>，意思是：</p>
+<p><strong>模型只在仿真环境里训练，然后直接拿到真实世界中使用，而且不需要再用真实数据做额外训练或微调。</strong></p>
+<h3 id="拆开看">拆开看</h3>
+<ul>
+<li><strong>仿真到现实迁移（sim-to-real transfer）</strong><br>
+指的是把在模拟器里学到的策略、模型或控制方法，迁移到真实机器人、无人机、自动驾驶系统等真实场景中。</li>
+<li><strong>零样本（zero-shot）</strong><br>
+指的是<strong>没有用真实环境的数据再训练一遍</strong>，也没有专门做额外适配。</li>
+</ul>
+<h3 id="举个简单例子">举个简单例子</h3>
+<p>比如你训练一架无人机：</p>
+<ul>
+<li>在模拟器里学会避障、导航、跟踪目标</li>
+<li>训练完成后，直接把这个策略部署到真实无人机上</li>
+<li>真实无人机也能工作，而且效果还不错
+这就叫 <strong>零样本仿真到现实迁移</strong>。</li>
+</ul>
+<h3 id="为什么它重要">为什么它重要</h3>
+<p>因为真实环境训练往往：</p>
+<ul>
+<li>成本高</li>
+<li>风险大</li>
+<li>采集数据麻烦</li>
+<li>容易撞坏设备
+所以大家希望：<br>
+<strong>先在仿真里把模型练好，再直接放到现实里用。</strong></li>
+</ul>
+<h3 id="难点在哪里">难点在哪里</h3>
+<p>仿真和现实通常并不完全一样，这叫 <strong>sim-to-real gap（仿真到现实差距）</strong>，比如：</p>
+<ul>
+<li>传感器噪声不同</li>
+<li>动力学模型不准</li>
+<li>光照、风、摩擦等条件不同</li>
+<li>现实环境更复杂
+因此，能做到“零样本”其实说明这个方法<strong>泛化能力比较强、鲁棒性比较好</strong>。</li>
+</ul>
+<h3 id="一句话理解">一句话理解</h3>
+<p><strong>零样本仿真到现实迁移，就是“只在模拟器里学，到了真实世界直接用”。</strong></p>
+<p>放在论文里，也常可理解为：<br>
+<strong>该方法无需额外真实环境微调，即可完成从仿真到现实的部署。</strong></p>
+<p>你这篇论文里的这句话，实际上是在强调：<br>
+<strong>他们的方法不仅能在仿真里工作，而且可以直接部署到真实无人机上，并且不用再额外训练。</strong></p>
+</blockquote>
+<h1 id="related-work">Related work</h1>
+<table>
+<thead>
+<tr>
+<th>动态环境下无人机导航的方法</th>
+<th></th>
+<th>缺点</th>
+<th>优点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基于规则、人工设计算法</td>
+<td></td>
+<td>复杂、随环境变化需要细致调参</td>
+<td></td>
+</tr>
+<tr>
+<td>基于学习的方法</td>
+<td>基于监督学习</td>
+<td></td>
+<td>复杂度低、有更好适应性</td>
+</tr>
+<tr>
+<td></td>
+<td>基于强化学习</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>基于监督学习的方法</th>
+<th>部署到真实环境采集图像，人工标注标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>预测输入图像的安全性，结合人工设计的算法</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>基于强化学习的方法</th>
+<th>基础方法</th>
+<th>Q学习、价值学习</th>
+<th>受限于离散动作空间，可能导致次优性能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td>actor-critic 策略梯度方法</td>
+<td>可以在连续动作空间中实现控制</td>
+</tr>
+<tr>
+<td></td>
+<td>安全性</td>
+<td>基于reach-avoid网络的恢复策略，防止失效</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>利用可达性分析，将不安全的策略动作投影到安全区域中</td>
+<td>计算量随动作维度指数增长</td>
+</tr>
+</tbody>
+</table>
+<h1 id="methodology">METHODOLOGY</h1>
+<p><img src="https://raw.githubusercontent.com/zhangrun-HIT/run-notes-assets/main/files/a8/a8ac5134c585898bc4b1432bb74a3c2f1e61a6e15f9c6cbbbdec171064d8faf2.png" alt="1774007405805-0981ae37-061c-40f3-a629-74-42a69fd3af02.png" loading="lazy" decoding="async"></p>
+<h2 id="障碍物感知系统">障碍物感知系统</h2>
+<p>感知系统对静态障碍物和动态障碍物分别进行处理</p>
+<table>
+<thead>
+<tr>
+<th>静态障碍物</th>
+<th>离散化表示，三维占据体素地图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动态障碍物</td>
+<td>刚体，带有速度估计信息的边界框</td>
+</tr>
+</tbody>
+</table>
+<p><img src="https://raw.githubusercontent.com/zhangrun-HIT/run-notes-assets/main/files/e5/e5f694764d1fc3c738299a2ed22c27eb634582b5fafbd18d5020a878a30d45b6.png" alt="1774009143885-dd53178c-52d1-4d50-9a84-dd-7fcee095c834.png" loading="lazy" decoding="async">
+<img src="https://raw.githubusercontent.com/zhangrun-HIT/run-notes-assets/main/files/65/65aa061817e62856671f317087605f9076c4b1eb3cfaa59fa599e209af79e01b.png" alt="1774009475639-0356d387-74ee-4c58-a814-a7-a30bedd6ec1d.png" loading="lazy" decoding="async"></p>
+<h2 id="强化学习公式">强化学习公式</h2>
+<p><img src="https://raw.githubusercontent.com/zhangrun-HIT/run-notes-assets/main/files/48/488cc036be98243b0dcc0ac32fcaaa8ddb67e273b62414e95c66b9bbe3b4a63b.png" alt="1774073049697-1f5922bc-4e4b-4ff4-a33c-8b-3e7b25cb79b1.png" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/zhangrun-HIT/run-notes-assets/main/files/f8/f844cfe904c0005874d3e94f51dc8e984a49874add48c7f0a9b262135ef1ddda.png" alt="1774073070266-ec9aa308-87ad-437b-adbd-33-7732eeb8063d.png" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/zhangrun-HIT/run-notes-assets/main/files/6e/6e1f51463297df4e7d31c3ccf6f2f0b24d2d8a880a7e994511412cf6f80465d7.png" alt="1774073081863-7f8ef23f-92e3-489a-bf89-e6-adebd5fa80ce.png" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/zhangrun-HIT/run-notes-assets/main/files/e5/e5be7d9d568f8682f879542fe78a1d14cd624a6197d777720e57c893cdac0a7a.png" alt="1774073091197-f88ea36f-f76a-46cd-bce3-3a-f2c316052c86.png" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/zhangrun-HIT/run-notes-assets/main/files/f1/f12f910de53a1f66bed4f9fd893d4c5d8315ba947dabc7d59381cbb09a8e3e64.png" alt="1774073098206-b14c92de-e861-4601-90ef-a1-bca8a47674a2.png" loading="lazy" decoding="async"></p>
+<h1 id="结果和讨论">结果和讨论</h1>
+<p>使用的是 NVIDIA GeForce RTX 4090 GPU，训练时间约为 10 小时。</p>
+<p>机器人的最大速度设置为 2.0 m/s。</p>
+<p>静态和动态障碍物感知采用 Intel RealSense D435i 相机</p>
+<p>机器人状态的精确估计则采用激光雷达-惯性里程计（LIO）算法</p>
+<p>静态和动态特征提取器均采用三层卷积神经网络，其输出嵌入维度分别为 128 和 64。</p>
+<p>策略网络由一个两层多层感知机组成，PPO 的裁剪比率设为 0.1。优化器使用 ADAM，学习率为 5×10−4。奖励折扣因子设置为 0.99。</p>
+<p>仿真采用的是Gazebo</p>
+<p><img src="https://raw.githubusercontent.com/zhangrun-HIT/run-notes-assets/main/files/fc/fc8d2150e00d3662120cf8ee7ddfd982a52ff6aaf48ebea82cb7b228a6e344c6.png" alt="1774073903786-e619f77f-9f9f-4471-b1a5-10-c0b5f3426903.png" loading="lazy" decoding="async"></p>
+<p>在4090上延时为22ms</p>
+<p>在orin上延时为65ms</p>
+</article><section class="related"><h2>引用本文</h2><ul><li><a href="../b9f5ae4fffed0f8bc80d/">语雀导入索引</a></li><li><a href="../cb2a971fc4cced0050f6/">论文</a></li></ul></section><section class="comments" aria-labelledby="comments-title"><h2 id="comments-title">评论</h2><p>评论尚未启用。</p></section><footer class="page-foot"><a href="#main">回到顶部</a></footer></div></main>
+<aside class="right-rail"><nav class="outline" aria-label="本文大纲"><h2>本文大纲</h2><a class="depth-3" href="#%E6%8B%86%E5%BC%80%E7%9C%8B">拆开看</a><a class="depth-3" href="#%E4%B8%BE%E4%B8%AA%E7%AE%80%E5%8D%95%E4%BE%8B%E5%AD%90">举个简单例子</a><a class="depth-3" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%AE%83%E9%87%8D%E8%A6%81">为什么它重要</a><a class="depth-3" href="#%E9%9A%BE%E7%82%B9%E5%9C%A8%E5%93%AA%E9%87%8C">难点在哪里</a><a class="depth-3" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E7%90%86%E8%A7%A3">一句话理解</a><a class="depth-2" href="#%E9%9A%9C%E7%A2%8D%E7%89%A9%E6%84%9F%E7%9F%A5%E7%B3%BB%E7%BB%9F">障碍物感知系统</a><a class="depth-2" href="#%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%85%AC%E5%BC%8F">强化学习公式</a></nav></aside></div>
+<dialog id="search"><form method="dialog"><label for="query">搜索知识库</label><button aria-label="关闭搜索">关闭</button></form><input id="query" type="search" placeholder="输入标题或正文关键词" autocomplete="off"><ul id="results"></ul></dialog>
+</body></html>

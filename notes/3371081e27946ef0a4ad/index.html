@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NavRL｜部署与训练 · 润的知识库</title>
+<link rel="stylesheet" href="../../ui/site.css"><link rel="stylesheet" href="../../ui/katex/katex.min.css">
+<script src="../../ui/site.js" defer></script></head>
+<body data-base="../../"><a class="skip" href="#main">跳到正文</a>
+<header class="topbar"><button class="nav-toggle" type="button" aria-expanded="false">目录</button><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">润</span><span>润的知识库</span></a>
+<button class="search-open" type="button">搜索笔记 <kbd>Ctrl K</kbd></button><button class="theme" type="button" aria-label="切换浅色或深色主题">主题</button></header>
+<div class="frame"><aside class="sidebar" aria-label="知识库目录"><div class="side-heading"><strong>知识库目录</strong><span>210 篇</span></div><nav><ul><li><details ><summary>00-Index</summary><ul><li><details ><summary>任务与计划</summary><ul><li class="tree-leaf"><a href="../../notes/bb4105ce7b7e7a5ba6e4/">紧急事件</a></li><li class="tree-leaf"><a href="../../notes/6e52d87f5f551c8291be/">近期待办</a></li><li class="tree-leaf"><a href="../../notes/02f70b884df0e81ea308/">任务与计划</a></li><li class="tree-leaf"><a href="../../notes/ddc6bd9ff5fa3b12fcbe/">学习计划</a></li><li class="tree-leaf"><a href="../../notes/a0988c8c964ed7a70a5c/">已完成</a></li><li class="tree-leaf"><a href="../../notes/728c28c45fcd479bc288/">长期待办</a></li></ul></details></li><li><details ><summary>daily note</summary><ul><li class="tree-leaf"><a href="../../notes/1df064ca8af5e64ae6cd/">2025-05-05</a></li><li class="tree-leaf"><a href="../../notes/90fa19101e1841d573c4/">2025-05-06</a></li><li class="tree-leaf"><a href="../../notes/f57417b94214de9f7ea8/">2025-05-14</a></li><li class="tree-leaf"><a href="../../notes/0080aa393e526c46f3f1/">2025-05-15</a></li><li class="tree-leaf"><a href="../../notes/d8ac593f852e13672e3d/">2025-05-16</a></li><li class="tree-leaf"><a href="../../notes/ee119e4ae8a0ffee53b0/">2025-05-17</a></li><li class="tree-leaf"><a href="../../notes/693d2e30047f5fe1c83f/">2025-05-19</a></li><li class="tree-leaf"><a href="../../notes/55deda4bdef101af606b/">2025-05-22</a></li><li class="tree-leaf"><a href="../../notes/11536cf7a240bd36fae2/">2025-05-26</a></li><li class="tree-leaf"><a href="../../notes/9a4b2f744c777bc2ceb1/">2025-05-27</a></li><li class="tree-leaf"><a href="../../notes/0f416964509c35a18e25/">2025-05-28</a></li><li class="tree-leaf"><a href="../../notes/66e0437dc8f282e1a6ae/">2025-05-29</a></li><li class="tree-leaf"><a href="../../notes/dfecdd9ecd13b9c4eee9/">2025-05-30</a></li><li class="tree-leaf"><a href="../../notes/eb4dee20adedaf0f6891/">2025-05-31</a></li><li class="tree-leaf"><a href="../../notes/0c20a66ae138faad66fe/">2025-06-01</a></li><li class="tree-leaf"><a href="../../notes/bd9dfff2dcd9d69ab7de/">2025-06-02</a></li><li class="tree-leaf"><a href="../../notes/d0de05079b4a90811ef4/">2025-06-03</a></li><li class="tree-leaf"><a href="../../notes/b22ce32a757e3b6421c5/">2025-06-04</a></li><li class="tree-leaf"><a href="../../notes/0449faf92bd36c644957/">2025-06-05</a></li><li class="tree-leaf"><a href="../../notes/f3481f3a6a0761e9d0fc/">2025-06-06</a></li><li class="tree-leaf"><a href="../../notes/91431c66bd9a248da9dd/">2025-06-08</a></li><li class="tree-leaf"><a href="../../notes/d4df440136db2341ab9a/">2025-06-22</a></li><li class="tree-leaf"><a href="../../notes/ea8829b46466e5079ca1/">2025-06-24</a></li><li class="tree-leaf"><a href="../../notes/8d09770769230daa26d5/">2025-06-25</a></li><li class="tree-leaf"><a href="../../notes/051c103ae88d239de137/">2025-07-07</a></li><li class="tree-leaf"><a href="../../notes/61baae47883a34e7807e/">2025-07-10</a></li><li class="tree-leaf"><a href="../../notes/3493d2fa8bc31cd965a3/">2025-07-15</a></li><li class="tree-leaf"><a href="../../notes/cc596ebb6129984d463f/">2025-07-16</a></li><li class="tree-leaf"><a href="../../notes/5bee65d8a909e5845d41/">2025-07-29</a></li><li class="tree-leaf"><a href="../../notes/2416ccbb197e7fdc985d/">2026-02-06</a></li><li class="tree-leaf"><a href="../../notes/f78bd3ba67ae882269f1/">2026-02-08</a></li><li class="tree-leaf"><a href="../../notes/11aba9164f265da89823/">2026-02-09</a></li><li class="tree-leaf"><a href="../../notes/e4cf0c8f916ae2aa74a5/">2026-02-10</a></li><li class="tree-leaf"><a href="../../notes/caa679f8fd1b3598a4aa/">2026-02-11</a></li><li class="tree-leaf"><a href="../../notes/0ce52707652cd71d40ce/">2026-03-02</a></li><li class="tree-leaf"><a href="../../notes/cbf547a48a6d06dfcee7/">2026-12-05</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/69d0fd8d7a04053183f5/">日记与月历</a></li><li class="tree-leaf"><a href="../../notes/470ea3446427a6bf3d62/">润的知识库</a></li><li class="tree-leaf"><a href="../../notes/9406f847a95e9e899ec9/">收件箱</a></li><li class="tree-leaf"><a href="../../notes/b9f5ae4fffed0f8bc80d/">语雀导入索引</a></li></ul></details></li><li><details open><summary>01-科研</summary><ul><li><details ><summary>比赛与构想</summary><ul><li class="tree-leaf"><a href="../../notes/3ea97bce1871b1c669fb/">比赛</a></li></ul></details></li><li><details ><summary>代码与实验</summary><ul><li class="tree-leaf"><a href="../../notes/d986e86666a404527af0/">动捕数据转换成里程计</a></li><li class="tree-leaf"><a href="../../notes/4136d200a2aecfb3016a/">无标题文档</a></li><li class="tree-leaf"><a href="../../notes/d76781ac0634c95dfb64/">BUG解决</a></li><li class="tree-leaf"><a href="../../notes/8b9b4c3ab361f4e500b6/">px4ctrl</a></li></ul></details></li><li><details ><summary>汇报</summary><ul><li class="tree-leaf"><a href="../../notes/bd6f5642087a212e0922/">260917无人机会</a></li><li class="tree-leaf"><a href="../../notes/95933c37cbe87ebf78a1/">261021无人机会</a></li></ul></details></li><li><details ><summary>论文</summary><ul><li><details ><summary>VINS-Mono</summary><ul><li class="tree-leaf"><a href="../../notes/5585860037c1b3d0d61e/">论文理解</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/0a692c22f2907ba99fb6/">（上交单目光流端到端）Seeing Through Pixel Motion  Learning Obstacle  Avoidance From Optical Flo</a></li><li class="tree-leaf"><a href="../../notes/775dbe24533289956658/">（上交端到端）Learning vision-based agile flight via differentiable physics</a></li><li class="tree-leaf"><a href="../../notes/7158db0820c50dbd5da0/">26-06-02阅读计划</a></li><li class="tree-leaf"><a href="../../notes/3785a84c4025799f6176/">开题</a></li><li class="tree-leaf"><a href="../../notes/cb2a971fc4cced0050f6/">论文</a></li><li class="tree-leaf"><a href="../../notes/256d5bb9799658fdd579/">我的IDEA／研电赛</a></li><li class="tree-leaf"><a href="../../notes/cc1bde64dbea537d7377/">Fast-Planner</a></li><li class="tree-leaf"><a href="../../notes/f14f809d5a84d2b1838b/">Minimum Snap Trajectory Generation and Control for Quadrotors</a></li><li class="tree-leaf"><a href="../../notes/6b4eac55cb17a483fe8c/">NavRL｜论文笔记</a></li></ul></details></li><li><details open><summary>项目</summary><ul><li><details ><summary>FastDrone-XI35</summary><ul><li><details ><summary>飞机组装流程</summary><ul><li class="tree-leaf"><a href="../../notes/3d64d3b00a6790295756/">20260903无人机目前需要做的工作</a></li><li class="tree-leaf"><a href="../../notes/c3aea9f14e230852aaa4/">飞机零件</a></li><li class="tree-leaf"><a href="../../notes/f675fe5ad3d47722b4c2/">飞机组装流程</a></li><li class="tree-leaf"><a href="../../notes/c700e204be24bb4c5335/">fastdrone-XI35整机零件</a></li><li class="tree-leaf"><a href="../../notes/7f8b7fb7eaa82d0d75c0/">PX4</a></li></ul></details></li><li><details ><summary>维护</summary><ul><li class="tree-leaf"><a href="../../notes/2741561776b7babca917/">飞控配置</a></li><li class="tree-leaf"><a href="../../notes/7c847e7940abc503e26e/">飞控ulog日志解析</a></li></ul></details></li><li><details ><summary>PX4的tof光流</summary><ul><li class="tree-leaf"><a href="../../notes/22c69b92fd87ee7a638b/">orin10的相机IMU联合设计</a></li><li class="tree-leaf"><a href="../../notes/876553d9089faa42f358/">PX4的tof光流</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/cc47d0c9a7498816fcf8/">标定</a></li><li class="tree-leaf"><a href="../../notes/4e772dd5953563b1a155/">飞行过程中Orin与PX4通信频率下降问题排查记录</a></li><li class="tree-leaf"><a href="../../notes/4bdce99e95817c5d3396/">结构</a></li><li class="tree-leaf"><a href="../../notes/06f0ffdf92a0954d622f/">无人机整体架构</a></li><li class="tree-leaf"><a href="../../notes/32f25b8073b175da1e95/">FastDrone-XI35</a></li><li class="tree-leaf"><a href="../../notes/9a60823352ce1bab5120/">flyctrl重构</a></li><li class="tree-leaf"><a href="../../notes/06e65f8f4657dee8fe00/">orin NX开启高性能模式</a></li><li class="tree-leaf"><a href="../../notes/6501e6864dfd69562d5c/">orin-lidar-01控制架构调整对比</a></li><li class="tree-leaf"><a href="../../notes/3bfd06889d2abe3dcb65/">orin局域网</a></li></ul></details></li><li><details open><summary>NavRL</summary><ul><li class="tree-leaf"><a aria-current="page" href="../../notes/3371081e27946ef0a4ad/">NavRL｜部署与训练</a></li></ul></details></li><li><details ><summary>VLN视觉语言导航</summary><ul><li><details ><summary>论文</summary><ul><li class="tree-leaf"><a href="../../notes/82672c5b23b21991e0b0/">AwareVLN  Reasoning with Self-awareness for Vision-Language Navigation</a></li><li class="tree-leaf"><a href="../../notes/54e3200750c44b4a2fbf/">LightNav-0  Eliciting VLM Spatial Intelligence  for Generalist Embodied Navigation</a></li><li class="tree-leaf"><a href="../../notes/b79329a5b1a7939098a0/">StreamVLN  Streaming Vision-and-Language Navigation via SlowFast Context Modeling</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/abb69cfaed8305e1979a/">orin AGX 64GB</a></li><li class="tree-leaf"><a href="../../notes/7ea4fb46f058497e0407/">VLN视觉语言导航</a></li></ul></details></li><li><details ><summary>YOPO</summary><ul><li class="tree-leaf"><a href="../../notes/39d11d55e7f619bca2ce/">改进</a></li><li class="tree-leaf"><a href="../../notes/facaf1b4eb32f4f622e4/">controller</a></li><li class="tree-leaf"><a href="../../notes/6d236528ff6588cff9c2/">simulator</a></li><li class="tree-leaf"><a href="../../notes/5e8fdf8488ce24983450/">YOPO</a></li><li class="tree-leaf"><a href="../../notes/29624996312f5ff070a3/">YOPO｜研究与实现</a></li><li class="tree-leaf"><a href="../../notes/946b8139f805c3b1cebe/">YOPO的部署</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/bc696876570d7aa2b424/">项目</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/ef6ec9c4f443dd927c30/">01-科研</a></li></ul></details></li><li><details ><summary>02-工程手册</summary><ul><li><details ><summary>电脑与开发环境</summary><ul><li><details ><summary>Docker</summary><ul><li class="tree-leaf"><a href="../../notes/576815181418c343ebd8/">docker命令</a></li></ul></details></li><li><details ><summary>obsidian多平台配置</summary><ul><li><details ><summary>ipad</summary><ul><li class="tree-leaf"><a href="../../notes/7aa24d578e08a624679f/">ipad上的ssh和git</a></li></ul></details></li><li><details ><summary>win</summary><ul><li class="tree-leaf"><a href="../../notes/5f93027a8cb4eeda7ce8/">windows平台</a></li></ul></details></li></ul></details></li><li><details ><summary>ubuntu</summary><ul><li class="tree-leaf"><a href="../../notes/95f9c348b70d6f4aa557/">移动硬盘ubuntu</a></li><li class="tree-leaf"><a href="../../notes/3163303d9cf8fab6dfbd/">ubuntu24安装搜狗输入法</a></li><li class="tree-leaf"><a href="../../notes/a5b8d3bdba42b1157d42/">ubuntu安装的edge是英文的(系统英文)</a></li><li class="tree-leaf"><a href="../../notes/38aca77c1f0ef5c92b27/">ubuntu解压</a></li><li class="tree-leaf"><a href="../../notes/8eb709748da8da694a97/">ubuntu添加字体</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/bffc80588a233dc114e1/">安装cmake</a></li><li class="tree-leaf"><a href="../../notes/db0938c3e510c37c9dfd/">代理拉取必须使用特殊请求头</a></li><li class="tree-leaf"><a href="../../notes/b00c97caf028b9a782e3/">电脑配置</a></li><li class="tree-leaf"><a href="../../notes/825848aabdec7e1f9eb5/">电脑与开发环境</a></li><li class="tree-leaf"><a href="../../notes/4943c603d2e236f9ba3a/">更新软件包时域名解析失败</a></li><li class="tree-leaf"><a href="../../notes/4d2dfb6d6adbd0a3ae92/">凭据保存说明</a></li><li class="tree-leaf"><a href="../../notes/6aa401f420afa25f79e8/">ceres卸载与降级安装</a></li><li class="tree-leaf"><a href="../../notes/15304077569e72192409/">free vpn</a></li><li class="tree-leaf"><a href="../../notes/682675116863e55f80e0/">git技巧</a></li><li class="tree-leaf"><a href="../../notes/6e3c89a4263d73d16d43/">git配置</a></li><li class="tree-leaf"><a href="../../notes/fc2de01430bb22d35321/">git清除缓存（重写gitignore）</a></li><li class="tree-leaf"><a href="../../notes/a4ec286ffe23c88e5c0c/">GitHub 凭据保存说明</a></li><li class="tree-leaf"><a href="../../notes/6e1d9e71c0653f61979d/">github使用Https方式上传代码需要Token</a></li><li class="tree-leaf"><a href="../../notes/f734e7b3f1c0481f9ead/">python3安装</a></li><li class="tree-leaf"><a href="../../notes/133511f687a76477a63f/">ubuntu环境变量</a></li><li class="tree-leaf"><a href="../../notes/c8a65ee1186beb1732b5/">ubuntu网易云音乐</a></li><li class="tree-leaf"><a href="../../notes/36e038436eb12651e9f5/">windows共享vpn到局域网设备(ios&amp;ipad)</a></li></ul></details></li><li><details ><summary>设备与飞控</summary><ul><li class="tree-leaf"><a href="../../notes/ffee3c8b271edf51d0b4/">设备与飞控</a></li><li class="tree-leaf"><a href="../../notes/54c70858283a39e626eb/">livox mid360</a></li><li class="tree-leaf"><a href="../../notes/f88d0654957e5f915e20/">rk3588-openeuler适配fastlivo2</a></li></ul></details></li><li><details ><summary>实验室设备</summary><ul><li class="tree-leaf"><a href="../../notes/7a08e8d1763bbec23438/">动作捕捉系统</a></li><li class="tree-leaf"><a href="../../notes/531f14d24014c337ab09/">服务器管理和使用指南</a></li><li class="tree-leaf"><a href="../../notes/d39b73d081c44b965802/">购买耗材</a></li><li class="tree-leaf"><a href="../../notes/a98775d03da95671f215/">实验室设备</a></li><li class="tree-leaf"><a href="../../notes/24e99d339ae30180e77d/">小米路由器AX6000配置OpenWRT</a></li><li class="tree-leaf"><a href="../../notes/c366dd559d8a98287f8b/">新进实验室必知事项</a></li><li class="tree-leaf"><a href="../../notes/e82c9808438a019d887c/">Bamboo Lab 3D 打印机简明操作</a></li></ul></details></li><li><details ><summary>ROS与仿真</summary><ul><li><details ><summary>仿真器</summary><ul><li><details ><summary>isaac-sim</summary><ul><li><details ><summary>xtdrone</summary><ul><li class="tree-leaf"><a href="../../notes/573224d29ec529a9b112/">px4问题</a></li><li class="tree-leaf"><a href="../../notes/72078eb25b5516d5d1b7/">xtdrone</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/774bbdc6d22f0ae868ec/">isaac-sim</a></li><li class="tree-leaf"><a href="../../notes/415c4ba830329bfe967d/">isaac-sim-6.0.0仿真环境</a></li><li class="tree-leaf"><a href="../../notes/3a1084185bdca52b1b6c/">omniDrones-isaac-sim-5.1.0</a></li><li class="tree-leaf"><a href="../../notes/394eabef29ea36584664/">ros1、ros2通信桥</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/e51ab59daf74c93b9981/">仿真器</a></li><li class="tree-leaf"><a href="../../notes/92cc37e906f8f87d77dc/">isaac安装</a></li><li class="tree-leaf"><a href="../../notes/996b9c808244ddb78ea5/">XTDrone所有模型总览</a></li></ul></details></li><li><details ><summary>ROS</summary><ul><li><details ><summary>ROS</summary><ul><li class="tree-leaf"><a href="../../notes/df99a9f547922bcf41a9/">ROS的catkin_make机制</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/6cbab9c03da644ec4fbd/">ROS2配置</a></li></ul></details></li></ul></details></li><li class="tree-leaf"><a href="../../notes/9fb6ba46632ca16c633b/">02-工程手册</a></li></ul></details></li><li><details ><summary>03-学习与资料</summary><ul><li><details ><summary>课程</summary><ul><li class="tree-leaf"><a href="../../notes/2f9fa596fa12cc8f8aba/">多传感器数据融合讨论</a></li></ul></details></li><li><details ><summary>深蓝 VIO</summary><ul><li><details ><summary>ch01_overview</summary><ul><li class="tree-leaf"><a href="../../notes/4ea21d448b34a69f26ed/">README</a></li></ul></details></li><li><details ><summary>ch02_imu</summary><ul><li class="tree-leaf"><a href="../../notes/ae259e6e3d73c71c4bd6/">README</a></li></ul></details></li><li><details ><summary>ch03_vi_fusion</summary><ul><li><details ><summary>code_curve_fitting_LM</summary><ul><li class="tree-leaf"><a href="../../notes/bca9cf37136c6146d745/">README</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/843fccf11d927b01f3ba/">README</a></li></ul></details></li><li><details ><summary>ch04_vio_observability_consistency</summary><ul><li><details ><summary>code_nullspace_test</summary><ul><li class="tree-leaf"><a href="../../notes/26fbc1fa2f9d4dab3664/">README</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/ee749746c54a3a9aaa29/">README</a></li></ul></details></li><li><details ><summary>ch05_backend_optimization</summary><ul><li><details ><summary>code_ba_schur</summary><ul><li class="tree-leaf"><a href="../../notes/a0c6ce7f19ee394db1d7/">readme</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/46dd8ab485d12d15accf/">README</a></li></ul></details></li><li><details ><summary>ch06_visual_frontend</summary><ul><li class="tree-leaf"><a href="../../notes/564936619812539b7b6b/">README</a></li></ul></details></li><li><details ><summary>ch07_vins_init</summary><ul><li><details ><summary>code_vins_sys</summary><ul><li class="tree-leaf"><a href="../../notes/3b78dfb7a4b84d5e9f37/">README</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/a506813cc0896fa3c3ed/">README</a></li></ul></details></li><li><details ><summary>ch08_vins_summary</summary><ul><li class="tree-leaf"><a href="../../notes/f0fd512243d7d1c5e4c8/">README</a></li></ul></details></li><li><details ><summary>final</summary><ul><li><details ><summary>code_vins_sys</summary><ul><li class="tree-leaf"><a href="../../notes/04995c132ebae1ddedde/">README</a></li></ul></details></li></ul></details></li><li class="tree-leaf"><a href="../../notes/f5cd94b5c095de3ad5e3/">README</a></li></ul></details></li><li><details ><summary>专题</summary><ul><li><details ><summary>强化学习</summary><ul><li class="tree-leaf"><a href="../../notes/8cda2ed30363c4dc216a/">贝尔曼方程</a></li><li class="tree-leaf"><a href="../../notes/9a2c9c9bd3a403441367/">强化学习</a></li></ul></details></li><li><details ><summary>VLA入门</summary><ul><li class="tree-leaf"><a href="../../notes/18f895536dad088f1f32/">open pi</a></li><li class="tree-leaf"><a href="../../notes/6a56293128e375775f27/">pi0</a></li><li class="tree-leaf"><a href="../../notes/fbceba910225a21c1993/">VLA入门</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/50b09a3650c67443e463/">NMS非极大值抑制</a></li></ul></details></li><li><details ><summary>PDF书籍</summary><ul><li><details ><summary>slam-14</summary><ul><li class="tree-leaf"><a href="../../notes/9a81c6ba7e99e1dcf1dc/">README</a></li></ul></details></li></ul></details></li><li><details ><summary>SLAM</summary><ul><li><details ><summary>book</summary><ul><li class="tree-leaf"><a href="../../notes/101acca7fa1f88d5f31b/">2初始SLAM</a></li><li class="tree-leaf"><a href="../../notes/67d3bad9797fb0e4792f/">3三维空间刚体运动</a></li><li class="tree-leaf"><a href="../../notes/9fed5ac55a490bcfb8b1/">4李群和李代数</a></li><li class="tree-leaf"><a href="../../notes/9edea0640bcb1ab1e78f/">5相机与图像</a></li><li class="tree-leaf"><a href="../../notes/a9a1802cfd20bc43dcc1/">6非线性优化</a></li><li class="tree-leaf"><a href="../../notes/db207a7654c0a62da235/">7视觉里程计</a></li><li class="tree-leaf"><a href="../../notes/8041cab8115a3d9c9319/">9后端1</a></li><li class="tree-leaf"><a href="../../notes/baefadafede02b82e0de/">SLAM问题</a></li></ul></details></li><li><details ><summary>tempFile</summary><ul><li><details ><summary>Lecture Note</summary><ul><li class="tree-leaf"><a href="../../notes/7179cb611d77fc67825d/">L2-annotate</a></li></ul></details></li></ul></details></li></ul></details></li><li class="tree-leaf"><a href="../../notes/6c567c6d5250a0baa0d2/">03-学习与资料</a></li></ul></details></li><li><details ><summary>04-生活</summary><ul><li><details ><summary>出行</summary><ul><li><details ><summary>长沙广州珠海澳门深圳香港</summary><ul><li class="tree-leaf"><a href="../../notes/097e4bf0bca87f215117/">香港</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/44920f8af2c42a39f696/">25-4-22需带物品</a></li></ul></details></li><li><details ><summary>感悟</summary><ul><li class="tree-leaf"><a href="../../notes/e04f7aa23b922a7bfa96/">成熟</a></li></ul></details></li><li><details ><summary>健康</summary><ul><li class="tree-leaf"><a href="../../notes/b8f0f27cf9999cca61d2/">看病</a></li></ul></details></li><li><details ><summary>健身</summary><ul><li class="tree-leaf"><a href="../../notes/60c5d1a9718e30038c8c/">肱骨前移专项训练</a></li><li class="tree-leaf"><a href="../../notes/f61115f38a6c83b862ca/">拉伸</a></li><li class="tree-leaf"><a href="../../notes/7284054e9bf194361051/">热身</a></li><li class="tree-leaf"><a href="../../notes/edbd5c21c105980bbcda/">day1 背</a></li><li class="tree-leaf"><a href="../../notes/737461e4c93009f42082/">day2 胸</a></li><li class="tree-leaf"><a href="../../notes/6b1db4f49ba3d2857194/">day3 腿</a></li></ul></details></li><li><details ><summary>日常</summary><ul><li class="tree-leaf"><a href="../../notes/032937c49bfec2751ca9/">从磐石让赵文宇帮忙邮寄的东西</a></li><li class="tree-leaf"><a href="../../notes/5fc2754227b5c8f0fb5b/">发票</a></li><li class="tree-leaf"><a href="../../notes/aaa724c7c977afcf976e/">语雀每日记录</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/2a79fbe3d9e925fafd13/">04-生活</a></li><li class="tree-leaf"><a href="../../notes/b1fa01f5286e6e0928a3/">健身计划安排</a></li></ul></details></li><li><details ><summary>90-归档</summary><ul><li><details ><summary>哈工大旧资料</summary><ul><li><details ><summary>笔记</summary><ul><li><details ><summary>哈工大通信复试</summary><ul><li><details ><summary>数字信号处理题库</summary><ul><li class="tree-leaf"><a href="../../notes/55bb036ed2f2799ae44c/">A-1-1</a></li><li class="tree-leaf"><a href="../../notes/dc5f74a913dd1ee1e7a0/">A-1-2</a></li><li class="tree-leaf"><a href="../../notes/9fe63bde1e416e109005/">A-1-3</a></li><li class="tree-leaf"><a href="../../notes/fb00da86a8ff47f3b6a5/">A-1-4</a></li><li class="tree-leaf"><a href="../../notes/b17033ceb5904a10feda/">A-1-5</a></li><li class="tree-leaf"><a href="../../notes/1a262d3bff2b8bf458ab/">A-1-6</a></li><li class="tree-leaf"><a href="../../notes/296822fe3558c20f8e57/">A-1-7</a></li><li class="tree-leaf"><a href="../../notes/0a9535f544f07ba115f1/">A-1-8</a></li><li class="tree-leaf"><a href="../../notes/9dc51acf6c321c11d91c/">A-1-9</a></li><li class="tree-leaf"><a href="../../notes/7fb38b5f670f97af90e9/">A-1-10</a></li><li class="tree-leaf"><a href="../../notes/7ac25c56a670eadd2fd8/">B-1-1</a></li><li class="tree-leaf"><a href="../../notes/ad31d2338d09ac16df16/">B-1-2</a></li><li class="tree-leaf"><a href="../../notes/46bb63428c1273f060f8/">B-1-3</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/c73d2c0b9dcf542fb2da/">2007年</a></li><li class="tree-leaf"><a href="../../notes/2769cd6f4893f6be957b/">工程解决问题能力测试</a></li></ul></details></li></ul></details></li></ul></details></li><li><details ><summary>同步测试</summary><ul><li class="tree-leaf"><a href="../../notes/a2ba5799765c4afd9c86/">Codex-Sync-Check-H35q2l7v</a></li><li class="tree-leaf"><a href="../../notes/710c03db89df100b540e/">Codex-Sync-Reverse-H35q2l7v</a></li></ul></details></li><li><details ><summary>语雀旧资料</summary><ul><li class="tree-leaf"><a href="../../notes/f161385ed9f972d1bb78/">2025奇瑞国际创新大会讲解稿</a></li><li class="tree-leaf"><a href="../../notes/383bb340b6c6f5e06c97/">入党积极分子考试</a></li></ul></details></li><li class="tree-leaf"><a href="../../notes/905ff85a7e2076ff63bc/">90-归档</a></li></ul></details></li><li><details ><summary>99-模板与附件</summary><ul><li class="tree-leaf"><a href="../../notes/ba4e262ba3523592d8b3/">99-模板与附件</a></li></ul></details></li></ul></nav></aside>
+<main id="main" tabindex="-1"><div class="reading"><nav class="breadcrumbs" aria-label="当前位置"><a href="../../">知识库</a><span>01-科研</span><span>项目</span><span>NavRL</span></nav>
+<div class="article-title"><h1>NavRL｜部署与训练</h1><button class="copy-link" type="button">复制链接</button></div>
+<article class="content"><h1 id="navrl">NavRL</h1>
+<h1 id="快速演示">快速演示</h1>
+<pre><code class="language-bash">cd NavRL/isaac-training
+bash setup_deployment.sh
+</code></pre>
+<p>其中setup_deployment.sh需要做小修改</p>
+<pre><code class="language-bash">@@ -24,6 +24,8 @@ pip install einops
+ pip install pyyaml
+ pip install rospkg
+ pip install matplotlib
++pip install "setuptools==69.5.1"
++pip install packaging wheel
+ 
+ # Step 2: Install TensorDict and dependencies
+ echo "Installing TensorDict dependencies..."
+@@ -31,13 +33,13 @@ pip uninstall -y tensordict
+ pip uninstall -y tensordict
+ pip install tomli  # If missing 'tomli'
+ cd ./third_party/tensordict
+-python setup.py develop
++python -m pip install -e . --no-build-isolation --no-deps
+ 
+ 
+ # Step 3: Install TorchRL
+ echo "Installing TorchRL..."
+ cd ../rl
+-python setup.py develop
++python -m pip install -e . --no-build-isolation --no-deps
+ 
+ # Check which torch is being used
+ python -c "import torch; print(torch.__path__)"
+</code></pre>
+<pre><code class="language-bash">conda activate NavRL
+</code></pre>
+<pre><code class="language-bash">conda activate NavRL
+cd NavRL/quick-demos
+
+# DEMO I: Navigating to a predefined goal point
+python simple-navigation.py
+
+# DEMO II: Navigating to dynamically/randomly assigned goal points
+python random-navigation.py
+
+# DEMO III: Multi-robot navigation
+python multi-robot-navigation.py
+</code></pre>
+<h1 id="安装isaac-sim">安装Isaac Sim</h1>
+<p>默认已经安装Docker和nvidia-container-toolkit</p>
+<blockquote>
+<p>[!note]- 安装Docker和nvidia-container-toolkit</p>
+<pre><code class="language-plain">Docker installation using the convenience script
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+
+Post-install steps for Docker
+sudo groupadd docker
+sudo usermod -aG docker $USER
+newgrp docker
+
+Verify Docker
+docker run hello-world
+</code></pre>
+<pre><code class="language-bash"># Configure the repository
+curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+    &amp;&amp; curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+    sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list \
+    &amp;&amp; \
+    sudo apt-get update
+
+# Install the NVIDIA Container Toolkit packages
+sudo apt-get install -y nvidia-container-toolkit
+sudo systemctl restart docker
+
+# Configure the container runtime
+sudo nvidia-ctk runtime configure --runtime=docker
+sudo systemctl restart docker
+
+Verify NVIDIA Container Toolkit
+docker run --rm --runtime=nvidia --gpus all ubuntu nvidia-smi
+</code></pre>
+</blockquote>
+<pre><code class="language-bash">docker pull nvcr.io/nvidia/isaac-sim:2023.1.0-hotfix.1
+
+docker run --name navrl-isaac-sim \
+    --entrypoint bash -it \
+    --runtime=nvidia --gpus all \
+    --shm-size=16g \
+    -e "ACCEPT_EULA=Y" \
+    --network=host \
+    --privileged \
+    -e "PRIVACY_CONSENT=Y" \
+    -e DISPLAY=$DISPLAY \
+    -e QT_X11_NO_MITSHM=1 \
+    -v /tmp/.X11-unix:/tmp/.X11-unix \
+    -v ~/docker/isaac-sim/cache/kit:/isaac-sim/kit/cache:rw \
+    -v ~/docker/isaac-sim/cache/ov:/root/.cache/ov:rw \
+    -v ~/docker/isaac-sim/cache/pip:/root/.cache/pip:rw \
+    -v ~/docker/isaac-sim/cache/glcache:/root/.cache/nvidia/GLCache:rw \
+    -v ~/docker/isaac-sim/cache/computecache:/root/.nv/ComputeCache:rw \
+    -v ~/docker/isaac-sim/logs:/root/.nvidia-omniverse/logs:rw \
+    -v ~/docker/isaac-sim/data:/root/.local/share/ov/data:rw \
+    -v ~/docker/isaac-sim/documents:/root/Documents:rw \
+    -v /home/zhangrun/code:/root/code \
+    nvcr.io/nvidia/isaac-sim:2023.1.0-hotfix.1
+
+# 注释
+docker run 
+--name isaac-sim        # 容器名字叫 isaac-sim
+--entrypoint bash       # 启动后直接进入 bash 命令行（不直接启动仿真）
+-it                     # 交互式终端（能输入命令）
+--runtime=nvidia        # 使用 NVIDIA 容器运行时（必须有，才能用GPU）
+--gpus all              # 把所有显卡分配给容器
+-e "ACCEPT_EULA=Y"      # 自动同意 NVIDIA 用户协议
+--network=host          # 容器共享主机网络（ROS、网络通信必备）
+--privileged            # 给容器最高权限（能访问硬件、串口、GPU、显示器）
+-e DISPLAY=$DISPLAY            # 把主机的显示器号传给容器
+-e QT_X11_NO_MITSHM=1          # 修复Qt图形界面崩溃
+-v /tmp/.X11-unix:/tmp/.X11-unix  # 挂载图形界面接口
+-v ~/docker/isaac-sim/cache/kit:/isaac-sim/kit/cache:rw         # Kit 缓存
+-v ~/docker/isaac-sim/cache/ov:/root/.cache/ov:rw               # Omniverse 缓存
+-v ~/docker/isaac-sim/cache/pip:/root/.cache/pip:rw             # pip 缓存
+-v ~/docker/isaac-sim/cache/glcache:/root/.cache/nvidia/GLCache:rw  # 显卡缓存
+-v ~/docker/isaac-sim/cache/computecache:/root/.nv/ComputeCache:rw  # 计算缓存
+-v ~/docker/isaac-sim/logs:/root/.nvidia-omniverse/logs:rw      # 日志
+-v ~/docker/isaac-sim/data:/root/.local/share/ov/data:rw       # 工程数据
+-v ~/docker/isaac-sim/documents:/root/Documents:rw             # 文档
+</code></pre>
+<pre><code class="language-bash">docker cp &lt;id_container&gt;:isaac-sim/. /path/to/local/folder/isaac/ # absolute path
+
+echo 'export ISAACSIM_PATH=/home/zhangrun/LIB/isaac' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+</code></pre>
+<h1 id="构建训练环境">构建训练环境</h1>
+<pre><code class="language-bash">cd NavRL/isaac-training
+bash setup.sh
+</code></pre>
+<p>其中setup.sh需要修改</p>
+<pre><code class="language-bash">#!/bin/bash
+
+# Exit immediately if a command fails
+set -Eeuo pipefail
+trap 'echo "[ERROR] line $LINENO: $BASH_COMMAND"' ERR
+set -x
+
+# Define environment name
+ENV_NAME="NavRL"
+
+RECREATE_ENV=1
+PYTHON_VERSION="3.10"
+
+# Load Conda environment handling
+eval "$(conda shell.bash hook)"
+
+log() {
+  echo
+  echo "[INFO] $*"
+}
+
+conda_env_exists() {
+  conda env list | awk '{print $1}' | grep -Fxq "${ENV_NAME}"
+}
+
+if conda_env_exists; then
+  if [[ "${RECREATE_ENV}" == "1" ]]; then
+    log "删除已有 conda 环境: ${ENV_NAME}"
+    conda remove -y -n "${ENV_NAME}" --all
+    log "重新创建 conda 环境: ${ENV_NAME}"
+    conda create -y -n "${ENV_NAME}" "python=${PYTHON_VERSION}"
+  else
+    log "检测到已有 conda 环境: ${ENV_NAME}，将直接复用"
+  fi
+else
+  log "创建 conda 环境: ${ENV_NAME}"
+  conda create -y -n "${ENV_NAME}" "python=${PYTHON_VERSION}"
+fi
+
+conda activate "${ENV_NAME}"
+
+# 代理地址
+export HTTP_PROXY="http://127.0.0.1:7897"
+export HTTPS_PROXY="http://127.0.0.1:7897"
+export ALL_PROXY="socks5://127.0.0.1:7897"
+
+# 给 pip 明确指定一次也可以
+export PIP_PROXY="http://127.0.0.1:7897"
+
+# Step 1: Setup Orbit
+echo "Setting up Orbit..."
+# cd ../orbit
+cd ./third_party/orbit
+
+# Remove existing symbolic link if it exists
+if [ -L "_isaac_sim" ]; then
+    echo "Removing existing symbolic link: _isaac_sim"
+    rm -rf _isaac_sim
+elif [ -e "_isaac_sim" ]; then
+    echo "Error: _isaac_sim exists but is not a symlink. Remove it manually."
+    exit 1
+fi
+ln -s ${ISAACSIM_PATH} _isaac_sim
+echo "Running orbit.sh setup..."
+./orbit.sh --conda $ENV_NAME
+
+python -m pip install -U pip setuptools wheel
+
+python -m pip install \
+  "numpy==1.26.4" \
+  "pydantic!=1.7,!=1.7.1,!=1.7.2,!=1.7.3,!=1.8,!=1.8.1,&lt;2.0.0,&gt;=1.6.2" \
+  "imageio-ffmpeg==0.4.9" \
+  "moviepy==1.0.3" \
+  "pyyaml" \
+  "rospkg" \
+  "matplotlib" \
+  "tqdm&gt;=4.63.0,&lt;5" \
+  "usd-core&gt;=21.11,&lt;24.00" \
+  "tomli" \
+  "toml" \
+  "contourpy&gt;=1.0.1" \
+  "fonttools&gt;=4.22.0" \
+  "tenacity" \
+  "trio" \
+  "trio-websocket" \
+  "cloudpickle&gt;=1.2.0" \
+  "farama-notifications&gt;=0.0.1" \
+  "jax-jumpy&gt;=1.0.0" \
+  "pyjwt" \
+  "triton==2.0.0"
+
+# Step 2: Install dependencies
+echo "Installing system dependencies..."
+sudo apt update &amp;&amp; sudo apt install -y cmake build-essential
+
+# Install Orbit dependencies
+echo "Installing Orbit dependencies..."
+# ./orbit.sh --install
+# ./orbit.sh --extra
+python -m pip install -e source/extensions/omni.isaac.contrib_tasks --no-build-isolation
+python -m pip install -e source/extensions/omni.isaac.orbit_tasks --no-build-isolation
+python -m pip install -e source/extensions/omni.isaac.orbit --no-build-isolation
+python -m pip install -e source/extensions/omni.isaac.orbit_assets --no-build-isolation
+
+
+# Step 3: Navigate to OmniDrones directory
+echo "Setting up OmniDrones..."
+cd ../OmniDrones
+cp -r conda_setup/etc $CONDA_PREFIX
+
+source "${ISAACSIM_PATH}/setup_conda_env.sh"
+
+# Verification
+echo "Verifying OmniIsaac Kit installation..."
+python -c "from omni.isaac.kit import SimulationApp"
+
+# Step 4: Setup OmniDrones package
+echo "Setting up OmniDrones package..."
+cd ../OmniDrones
+pip install -e .
+
+# Step 5: Install TensorDict and dependencies
+echo "Installing TensorDict dependencies..."
+python -m pip uninstall -y tensordict
+python -m pip install tomli  # If missing 'tomli'
+cd ../tensordict
+python -m pip install "setuptools&lt;82"
+python -m pip install packaging
+python -m pip install -e . --no-build-isolation --no-deps
+
+
+# Step 6: Install TorchRL
+echo "Installing TorchRL..."
+cd ../rl
+python -m pip install -e . --no-build-isolation --no-deps
+
+
+
+# Check which torch is being used
+python -c "import torch; print(torch.__path__)"
+
+echo "Setup completed successfully!"
+
+
+</code></pre>
+<pre><code class="language-bash"># Activate NavRL virtual environment
+conda activate NavRL
+
+# Run a training example with default settings
+python training/scripts/train.py
+</code></pre>
+<p>此处报错</p>
+<pre><code class="language-bash">cd /root/code/isaac
+
+# 最小测试
+./python.sh - &lt;&lt;'PY'
+from omni.isaac.kit import SimulationApp
+app = SimulationApp({"headless": True})
+print("ok")
+app.close()
+PY
+</code></pre>
+<p>提示缺包</p>
+<p>Isaac Sim 启动过程中缺少 <code>typing_extensions</code> 和 <code>numpy</code></p>
+<pre><code class="language-bash">cd /root/code/isaac
+
+# 先补当前日志里明确缺的包
+./python.sh -m pip install typing_extensions "numpy==1.26.4"
+
+</code></pre>
+<p>默认 Isaac Sim 环境：./python.sh<br>
+conda 环境：source setup_conda_env.sh 后用 python</p>
+<h1 id="构建训练环境41">构建训练环境4/1</h1>
+<p>使用官方isaac镜像创建容器navrl-isaac-sim</p>
+<pre><code class="language-bash">docker run --name navrl \
+    --entrypoint bash -it \
+    --runtime=nvidia --gpus all \
+    --shm-size=16g \
+    -e "ACCEPT_EULA=Y" \
+    --network=host \
+    --privileged \
+    -e "PRIVACY_CONSENT=Y" \
+    -e DISPLAY=$DISPLAY \
+    -e QT_X11_NO_MITSHM=1 \
+    -v /tmp/.X11-unix:/tmp/.X11-unix \
+    -v ~/docker/isaac-sim/cache/kit:/isaac-sim/kit/cache:rw \
+    -v ~/docker/isaac-sim/cache/ov:/root/.cache/ov:rw \
+    -v ~/docker/isaac-sim/cache/pip:/root/.cache/pip:rw \
+    -v ~/docker/isaac-sim/cache/glcache:/root/.cache/nvidia/GLCache:rw \
+    -v ~/docker/isaac-sim/cache/computecache:/root/.nv/ComputeCache:rw \
+    -v ~/docker/isaac-sim/logs:/root/.nvidia-omniverse/logs:rw \
+    -v ~/docker/isaac-sim/data:/root/.local/share/ov/data:rw \
+    -v ~/docker/isaac-sim/documents:/root/Documents:rw \
+    -v /home/zhangrun/code:/root/code \
+    nvcr.io/nvidia/isaac-sim:2023.1.0-hotfix.1
+</code></pre>
+<pre><code class="language-bash"># 容器中测试isaac是否可用
+cd /isaac-sim
+./runapp.sh
+</code></pre>
+<p>在容器内安装conda、wget、git、vim</p>
+<pre><code class="language-bash">apt-get update
+apt install -y wget vim git
+git config --global --add safe.directory /root/code/NavRL
+
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+source ~/.bashrc
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r/
+conda config --set show_channel_urls yes
+conda config --set auto_activate_base false
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
+</code></pre>
+<p>.bashrc创建环境变量</p>
+<pre><code class="language-bash">export HTTP_PROXY="http://127.0.0.1:7897"
+export HTTPS_PROXY="http://127.0.0.1:7897"
+export ALL_PROXY="socks5://127.0.0.1:7897"
+export PIP_PROXY="http://127.0.0.1:7897"
+export DISPLAY=:3
+</code></pre>
+<p>在项目层创建新的 conda 环境</p>
+<pre><code class="language-bash">conda create -y -n navrl python=3.10
+conda activate navrl
+pip install -U pip==21.2
+pip install -U setuptools==75
+</code></pre>
+<p>用 setup_conda_env.sh 把 Isaac Sim 接到这个 conda 环境</p>
+<pre><code class="language-bash">cd /isaac-sim
+source setup_conda_env.sh
+</code></pre>
+<p>重新建立软连接</p>
+<pre><code class="language-bash">cd /root/code/NavRL/isaac-training/third_party/orbit/
+rm -rf _isaac_sim
+ln -s /isaac-sim _isaac_sim
+</code></pre>
+<pre><code class="language-bash"># 新开一个窗口，进入conda环境
+conda activate navrl
+# 确认这两个变量是空的：
+echo "$PYTHONPATH"
+echo "$PYTHONHOME"
+# 如果不为空，先清掉：
+unset PYTHONPATH
+unset PYTHONHOME
+
+python -m pip install -U pip "setuptools&lt;82" wheel packaging toml tomli contourpy fonttools
+
+</code></pre>
+<p><strong>以后只把 <strong><code>**/isaac-sim**</code></strong> 当底座，不在它里面做项目安装；项目安装都放在 <strong><code>**conda**</code></strong> 环境里；运行 Isaac 相关脚本时，才把 <strong><code>**/isaac-sim/setup_conda_env.sh**</code></strong> 接进这个 conda 环境。</strong> 这是 Isaac Sim 官方提供的两条入口思路之一：默认环境走 <code>python.sh</code>，conda 环境走 <code>setup_conda_env.sh</code> 后的普通 <code>python</code>。</p>
+<pre><code class="language-bash"># 继续在conda环境中安装，不污染isaac
+python -m pip install \
+  "numpy==1.26.4" \
+  "pydantic!=1.7,!=1.7.1,!=1.7.2,!=1.7.3,!=1.8,!=1.8.1,&lt;2.0.0,&gt;=1.6.2" \
+  "imageio-ffmpeg==0.4.9" \
+  "moviepy==1.0.3" \
+  pyyaml rospkg matplotlib \
+  "tqdm&gt;=4.63.0,&lt;5" \
+  "usd-core&gt;=21.11,&lt;24.00" \
+  tenacity trio trio-websocket cloudpickle \
+  "farama-notifications&gt;=0.0.1" \
+  "jax-jumpy&gt;=1.0.0" \
+  pyjwt \
+  "triton==2.0.0"
+</code></pre>
+<p>安装 Orbit 四个 editable 包</p>
+<pre><code class="language-bash">cd ~/code/NavRL/isaac-training/third_party/orbit
+
+python -m pip install -e source/extensions/omni.isaac.contrib_tasks --no-build-isolation
+python -m pip install -e source/extensions/omni.isaac.orbit_tasks --no-build-isolation
+python -m pip install -e source/extensions/omni.isaac.orbit --no-build-isolation
+python -m pip install -e source/extensions/omni.isaac.orbit_assets --no-build-isolation
+</code></pre>
+<p>安装 OmniDrones / NavRL 本体</p>
+<pre><code class="language-bash">cd ~/code/NavRL/isaac-training/third_party/OmniDrones
+python -m pip install -e .
+</code></pre>
+<p>安装 tensordict 和 rl</p>
+<pre><code class="language-bash">cd ~/code/NavRL/isaac-training/third_party/tensordict
+python -m pip uninstall -y tensordict || true
+
+apt update
+apt install -y build-essential g++
+python -m pip install ninja
+
+python -m pip install -e . --no-build-isolation --no-deps
+
+cd ~/code/NavRL/isaac-training/third_party/rl
+python -m pip install -e . --no-build-isolation --no-deps
+</code></pre>
+<p>/root/code/NavRL/isaac-training/third_party/orbit/source/extensions/omni.isaac.orbit/omni/isaac/orbit/terrains/utils.py</p>
+<pre><code class="language-bash"># 52行需要修改
+colors = trimesh.visual.color.interpolate(heights_normalized, color_map="viridis")
+</code></pre>
+<pre><code class="language-bash">source /isaac-sim/setup_conda_env.sh
+python training/scripts/train.py
+# 新 API keys 比 legacy keys 更长，而较老版本的 wandb SDK 会报 “API key length” 错误
+pip install --upgrade wandb==0.22.3
+</code></pre>
+<pre><code class="language-bash">source isaac的环境：
+(navrl) root@k1928-c:~/code/NavRL/isaac-training# python -c "import torch, gymnasium, wandb; print('torch', torch.__version__); print('gymnasium', gymnasium.__version__); print('wandb', wandb.__version__)"
+torch 2.0.1+cu118
+gymnasium 0.28.1
+wandb 0.12.21
+不source isaac的环境：
+(navrl) root@k1928-c:~/code/NavRL# python -c "import torch, gymnasium, wandb; print('torch', torch.__version__); print('gymnasium', gymnasium.__version__); print('wandb', wandb.__version__)"
+/root/miniconda3/envs/navrl/lib/python3.10/site-packages/wandb/sdk/internal/internal_api.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools&lt;81.
+  from pkg_resources import parse_version
+torch 2.0.1+cu117
+gymnasium 0.29.0
+wandb 0.12.21
+</code></pre>
+<h1 id="构建训练环境42使用官方的命令">构建训练环境4/2（使用官方的命令）</h1>
+<p>使用官方isaac镜像创建容器navrl-isaac-sim</p>
+<pre><code class="language-bash">docker run --name navrl \
+    --entrypoint bash -it \
+    --runtime=nvidia --gpus all \
+    --shm-size=16g \
+    -e "ACCEPT_EULA=Y" \
+    --network=host \
+    --privileged \
+    -e "PRIVACY_CONSENT=Y" \
+    -e DISPLAY=$DISPLAY \
+    -e QT_X11_NO_MITSHM=1 \
+    -v /tmp/.X11-unix:/tmp/.X11-unix \
+    -v ~/docker/isaac-sim/cache/kit:/isaac-sim/kit/cache:rw \
+    -v ~/docker/isaac-sim/cache/ov:/root/.cache/ov:rw \
+    -v ~/docker/isaac-sim/cache/pip:/root/.cache/pip:rw \
+    -v ~/docker/isaac-sim/cache/glcache:/root/.cache/nvidia/GLCache:rw \
+    -v ~/docker/isaac-sim/cache/computecache:/root/.nv/ComputeCache:rw \
+    -v ~/docker/isaac-sim/logs:/root/.nvidia-omniverse/logs:rw \
+    -v ~/docker/isaac-sim/data:/root/.local/share/ov/data:rw \
+    -v ~/docker/isaac-sim/documents:/root/Documents:rw \
+    -v /home/zhangrun/code:/root/code \
+    nvcr.io/nvidia/isaac-sim:2023.1.0-hotfix.1
+</code></pre>
+<pre><code class="language-bash"># 容器中测试isaac是否可用
+cd /isaac-sim
+./runapp.sh
+</code></pre>
+<p>在容器内安装conda、wget、git、vim</p>
+<pre><code class="language-bash">apt-get update
+apt install -y wget vim git
+git config --global --add safe.directory /root/code/NavRL
+
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+source ~/.bashrc
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r/
+conda config --set show_channel_urls yes
+conda config --set auto_activate_base false
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
+</code></pre>
+<p>.bashrc创建环境变量</p>
+<pre><code class="language-bash">export ISAACSIM_PATH=/isaac-sim
+
+export HTTP_PROXY="http://127.0.0.1:7897"
+export HTTPS_PROXY="http://127.0.0.1:7897"
+export ALL_PROXY="socks5://127.0.0.1:7897"
+export PIP_PROXY="http://127.0.0.1:7897"
+export DISPLAY=:3
+</code></pre>
+<p>在项目层创建新的 conda 环境</p>
+<pre><code class="language-bash">conda create -y -n navrl python=3.10
+conda activate navrl
+pip install -U pip==21.2
+pip install -U setuptools==75
+</code></pre>
+<pre><code class="language-bash">cd /root/code/NavRL/isaac-training/third_party/orbit/
+rm -rf _isaac_sim
+ln -s /isaac-sim _isaac_sim
+conda activate base
+conda remove anaconda-auth conda-anaconda-tos
+conda activate navrl
+./orbit.sh --conda navrl
+conda activate navrl
+</code></pre>
+<pre><code class="language-bash">
+pip install numpy==1.26.4
+pip install "pydantic!=1.7,!=1.7.1,!=1.7.2,!=1.7.3,!=1.8,!=1.8.1,&lt;2.0.0,&gt;=1.6.2"
+pip install imageio-ffmpeg==0.4.9
+pip install moviepy==1.0.3
+pip install pyyaml
+pip install rospkg
+pip install matplotlib
+
+apt update &amp;&amp; apt install -y cmake build-essential
+./orbit.sh --install
+
+cd ../OmniDrones
+cp -r conda_setup/etc $CONDA_PREFIX
+
+conda activate $ENV_NAME
+python -c "from omni.isaac.kit import SimulationApp"
+</code></pre>
+<pre><code class="language-bash">cd ../OmniDrones
+pip install -e .
+</code></pre>
+<pre><code class="language-bash">pip uninstall -y tensordict
+pip install tomli
+cd ../tensordict
+python setup.py develop
+
+pip uninstall -y nvidia-cublas
+pip install "cuda-toolkit==13.1.*" "nvidia-cublas==13.1.0.3.*"
+</code></pre>
+<pre><code class="language-bash">cd ../rl
+python setup.py develop
+
+</code></pre>
+<p>环境无问题</p>
+<p>wandb</p>
+<pre><code class="language-bash">unset PYTHONPATH
+unset PYTHONHOME
+export CONDA_NO_PLUGINS=true
+hash -r
+python -m pip install --upgrade "wandb&gt;=0.22.3"
+python -m pip install -U typing-extensions wandb
+</code></pre>
+<h1 id="构建环境42重新使用41的方法使用此方法">构建环境4/2重新使用4/1的方法（使用此方法）</h1>
+<pre><code class="language-bash">docker run --name navrl \
+    --entrypoint bash -it \
+    --runtime=nvidia --gpus all \
+    --shm-size=16g \
+    -e "ACCEPT_EULA=Y" \
+    --network=host \
+    --privileged \
+    -e "PRIVACY_CONSENT=Y" \
+    -e DISPLAY=$DISPLAY \
+    -e QT_X11_NO_MITSHM=1 \
+    -v /tmp/.X11-unix:/tmp/.X11-unix \
+    -v ~/docker/isaac-sim/cache/kit:/isaac-sim/kit/cache:rw \
+    -v ~/docker/isaac-sim/cache/ov:/root/.cache/ov:rw \
+    -v ~/docker/isaac-sim/cache/pip:/root/.cache/pip:rw \
+    -v ~/docker/isaac-sim/cache/glcache:/root/.cache/nvidia/GLCache:rw \
+    -v ~/docker/isaac-sim/cache/computecache:/root/.nv/ComputeCache:rw \
+    -v ~/docker/isaac-sim/logs:/root/.nvidia-omniverse/logs:rw \
+    -v ~/docker/isaac-sim/data:/root/.local/share/ov/data:rw \
+    -v ~/docker/isaac-sim/documents:/root/Documents:rw \
+    -v /home/zhangrun/code:/root/code \
+    nvcr.io/nvidia/isaac-sim:2023.1.0-hotfix.1
+</code></pre>
+<pre><code class="language-bash"># 容器中测试isaac是否可用
+cd /isaac-sim
+./runapp.sh
+</code></pre>
+<p>在容器内安装conda、wget、git、vim</p>
+<pre><code class="language-bash">apt-get update
+apt install -y wget vim git
+git config --global --add safe.directory /root/code/NavRL
+
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+/root/miniconda3/bin/conda init bash
+source ~/.bashrc
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r/
+conda config --set show_channel_urls yes
+conda config --set auto_activate_base false
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
+</code></pre>
+<p>.bashrc创建环境变量</p>
+<pre><code class="language-bash">cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
+# 代理配置
+export HTTP_PROXY="http://127.0.0.1:7897"
+export HTTPS_PROXY="http://127.0.0.1:7897"
+export ALL_PROXY="socks5://127.0.0.1:7897"
+export PIP_PROXY="http://127.0.0.1:7897"
+export DISPLAY=:1
+export ISAACSIM_PATH=/isaac-sim
+
+EOF
+
+source ~/.bashrc
+</code></pre>
+<p>在项目层创建新的 conda 环境</p>
+<pre><code class="language-bash">conda create -y -n navrl python=3.10
+conda activate navrl
+pip install -U pip==21.2
+pip install -U setuptools==75
+</code></pre>
+<p>用 setup_conda_env.sh 把 Isaac Sim 接到这个 conda 环境</p>
+<pre><code class="language-bash">cd /isaac-sim
+source setup_conda_env.sh
+</code></pre>
+<p>重新建立软连接</p>
+<pre><code class="language-bash">cd /root/code/NavRL/isaac-training/third_party/orbit/
+rm -rf _isaac_sim
+ln -s /isaac-sim _isaac_sim
+</code></pre>
+<pre><code class="language-bash"># 新开一个窗口，进入conda环境
+conda activate navrl
+# 确认这两个变量是空的：
+echo "$PYTHONPATH"
+echo "$PYTHONHOME"
+# 如果不为空，先清掉：
+unset PYTHONPATH
+unset PYTHONHOME
+
+python -m pip install -U pip "setuptools&lt;82" wheel packaging toml tomli contourpy fonttools
+
+</code></pre>
+<p><strong>以后只把 <strong><code>**/isaac-sim**</code></strong> 当底座，不在它里面做项目安装；项目安装都放在 <strong><code>**conda**</code></strong> 环境里；运行 Isaac 相关脚本时，才把 <strong><code>**/isaac-sim/setup_conda_env.sh**</code></strong> 接进这个 conda 环境。</strong> 这是 Isaac Sim 官方提供的两条入口思路之一：默认环境走 <code>python.sh</code>，conda 环境走 <code>setup_conda_env.sh</code> 后的普通 <code>python</code>。</p>
+<pre><code class="language-bash"># 继续在conda环境中安装，不污染isaac
+python -m pip install \
+  "numpy==1.26.4" \
+  "pydantic!=1.7,!=1.7.1,!=1.7.2,!=1.7.3,!=1.8,!=1.8.1,&lt;2.0.0,&gt;=1.6.2" \
+  "imageio-ffmpeg==0.4.9" \
+  "moviepy==1.0.3" \
+  pyyaml rospkg matplotlib \
+  "tqdm&gt;=4.63.0,&lt;5" \
+  "usd-core&gt;=21.11,&lt;24.00" \
+  tenacity trio trio-websocket cloudpickle \
+  "farama-notifications&gt;=0.0.1" \
+  "jax-jumpy&gt;=1.0.0" \
+  pyjwt \
+  "triton==2.0.0"
+</code></pre>
+<p>安装 Orbit 四个 editable 包</p>
+<pre><code class="language-bash">cd ~/code/NavRL/isaac-training/third_party/orbit
+
+python -m pip install -e source/extensions/omni.isaac.contrib_tasks --no-build-isolation
+python -m pip install -e source/extensions/omni.isaac.orbit_tasks --no-build-isolation
+python -m pip install -e source/extensions/omni.isaac.orbit --no-build-isolation
+python -m pip install -e source/extensions/omni.isaac.orbit_assets --no-build-isolation
+</code></pre>
+<p>安装 OmniDrones / NavRL 本体</p>
+<pre><code class="language-bash">cd ~/code/NavRL/isaac-training/third_party/OmniDrones
+python -m pip install -e .
+cp -r conda_setup/etc $CONDA_PREFIX
+</code></pre>
+<p>安装 tensordict 和 rl</p>
+<pre><code class="language-bash">cd ~/code/NavRL/isaac-training/third_party/tensordict
+python -m pip uninstall -y tensordict || true
+
+apt update
+apt install -y build-essential g++
+python -m pip install ninja
+
+python -m pip install -e . --no-build-isolation --no-deps
+
+cd ~/code/NavRL/isaac-training/third_party/rl
+python -m pip install -e . --no-build-isolation --no-deps
+
+
+</code></pre>
+<p>/root/code/NavRL/isaac-training/third_party/orbit/source/extensions/omni.isaac.orbit/omni/isaac/orbit/terrains/utils.py</p>
+<pre><code class="language-bash"># 52行需要修改
+colors = trimesh.visual.color.interpolate(heights_normalized, color_map="viridis")
+</code></pre>
+<pre><code class="language-bash">source /isaac-sim/setup_conda_env.sh
+python training/scripts/train.py
+# 新 API keys 比 legacy keys 更长，而较老版本的 wandb SDK 会报 “API key length” 错误
+pip install --upgrade wandb==0.22.3
+</code></pre>
+<pre><code class="language-bash"># source isaac的环境：
+(navrl) root@k1928-c:~/code/NavRL/isaac-training# python -c "import torch, gymnasium, wandb; print('torch', torch.__version__); print('gymnasium', gymnasium.__version__); print('wandb', wandb.__version__)"
+
+torch 2.0.1+cu118
+gymnasium 0.28.1
+wandb 0.12.21
+
+# 不source isaac的环境：
+(navrl) root@k1928-c:~/code/NavRL# python -c "import torch, gymnasium, wandb; print('torch', torch.__version__); print('gymnasium', gymnasium.__version__); print('wandb', wandb.__version__)"
+/root/miniconda3/envs/navrl/lib/python3.10/site-packages/wandb/sdk/internal/internal_api.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools&lt;81.
+  from pkg_resources import parse_version
+
+torch 2.0.1+cu117
+gymnasium 0.29.0
+wandb 0.12.21
+</code></pre>
+<h2 id="创建好了navrlbase镜像">创建好了navrl:base镜像</h2>
+<p>/root/code/NavRL/isaac-training/third_party/orbit/source/extensions/omni.isaac.orbit/omni/isaac/orbit/terrains/utils.py</p>
+<pre><code class="language-bash"># 52行需要修改
+colors = trimesh.visual.color.interpolate(heights_normalized, color_map="viridis")
+</code></pre>
+<pre><code class="language-bash">docker run --entrypoint bash -it \
+    --runtime=nvidia --gpus all \
+    --shm-size=16g \
+    -e "ACCEPT_EULA=Y" --privileged \
+    --network=host \
+    --name navrl-test-1 \
+    -e "PRIVACY_CONSENT=Y" \
+    -e DISPLAY=$DISPLAY \
+    -e QT_X11_NO_MITSHM=1 \
+    -v /tmp/.X11-unix:/tmp/.X11-unix \
+    -v ~/docker/isaac-sim/cache/kit:/isaac-sim/kit/cache:rw \
+    -v ~/docker/isaac-sim/cache/ov:/root/.cache/ov:rw \
+    -v ~/docker/isaac-sim/cache/pip:/root/.cache/pip:rw \
+    -v ~/docker/isaac-sim/cache/glcache:/root/.cache/nvidia/GLCache:rw \
+    -v ~/docker/isaac-sim/cache/computecache:/root/.nv/ComputeCache:rw \
+    -v ~/docker/isaac-sim/logs:/root/.nvidia-omniverse/logs:rw \
+    -v ~/docker/isaac-sim/data:/root/.local/share/ov/data:rw \
+    -v ~/docker/isaac-sim/documents:/root/Documents:rw \
+    -v /home/zhangrun/code:/root/code \
+    navrl:base
+
+# 需要在容器内修改正确的环境变量  
+# /omni资产的导入是需要网络环境ok的
+export HTTP_PROXY="http://192.168.31.105:7897"
+export HTTPS_PROXY="http://192.168.31.105:7897"
+export ALL_PROXY="socks5://192.168.31.105:7897"
+export PIP_PROXY="http://192.168.31.105:7897"
+export DISPLAY=:1
+</code></pre>
+<pre><code class="language-bash">cd ~/code/NavRL/isaac-training/
+conda activate navrl
+python training/scripts/train.py
+</code></pre>
+<pre><code class="language-bash"># 显存不够
+python training/scripts/train.py headless=True env.num_envs=1024 env.num_obstacles=350 \
+env_dyn.num_obstacles=80 wandb.mode=offline
+
+
+# 可以正常跑
+python training/scripts/train.py headless=True \
+env.num_envs=256 env.num_obstacles=150 env_dyn.num_obstacles=40 \
+wandb.mode=offline
+</code></pre>
+<h2 id="创建新的虚拟环境把wandb数据上传">创建新的虚拟环境把wandb数据上传</h2>
+<pre><code class="language-bash">conda create -n wandb-sync python=3.10 -y
+conda activate wandb-sync
+pip install -U wandb
+wandb --version
+
+# 登录 使用github
+wandb login
+# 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
+
+# /root/code/NavRL/isaac-training/wandb/offline-run-20260403_091206-4bf36k96
+# wandb sync /root/code/NavRL/isaac-training/wandb/offline-run-20260403_091206-4bf36k96 需要运行前修改train.yaml的配置文件
+
+wandb sync latest-run/ \
+  --entity zhangrun-hit \
+  --project navrl
+</code></pre>
+<h2 id="部署到ros-1">部署到ROS 1</h2>
+<p>使用一个ubuntu20 ros1的容器</p>
+<pre><code class="language-bash">apt-get install ros-noetic-mavros*
+apt install ros-noetic-vision-msgs
+
+mkdir -p ~/code/navrl_ros1_ws/src
+cp -r NavRL/ros1/*  ~/code/navrl_ros1_ws/src
+cd ~/code/navrl_ros1_ws
+catkin_make
+
+# 设置环境变量
+echo 'source ~/code/navrl_ros1_ws/src/uav_simulator/gazeboSetup.bash' &gt;&gt; ~/.bashrc
+
+source devel/setup.bash
+# Launch the gazebo simulator
+roslaunch uav_simulator start.launch
+
+# Start the perception and safety module
+roslaunch navigation_runner safety_and_perception_sim.launch
+
+</code></pre>
+<p>新建一个conda镜像</p>
+<pre><code class="language-bash">conda create -n navrl-deploy python=3.10 -y
+conda activate navrl-deploy
+pip install numpy hydra-core omegaconf einops
+
+# torch 2.0.1+cu117
+conda install pytorch==2.0.1 torchvision==0.15.2 torchaudio==2.0.2 pytorch-cuda=11.7 -c pytorch -c nvidia
+conda install -y --override-channels -c conda-forge "mkl=2024.0.0"
+
+# 测试
+python -c "import torch; print(torch.__version__); print(torch.version.cuda); print(torch.cuda.is_available())"
+
+python -m pip install -U pip "setuptools&lt;82" wheel packaging toml tomli contourpy fonttools
+python -m pip install \
+  "numpy==1.26.4" \
+  "pydantic!=1.7,!=1.7.1,!=1.7.2,!=1.7.3,!=1.8,!=1.8.1,&lt;2.0.0,&gt;=1.6.2" \
+  "imageio-ffmpeg==0.4.9" \
+  "moviepy==1.0.3" \
+  pyyaml rospkg matplotlib \
+  "tqdm&gt;=4.63.0,&lt;5" \
+  "usd-core&gt;=21.11,&lt;24.00" \
+  tenacity trio trio-websocket cloudpickle \
+  "farama-notifications&gt;=0.0.1" \
+  "jax-jumpy&gt;=1.0.0" \
+  pyjwt \
+  "triton==2.0.0"
+
+
+cd ~/code/NavRL/isaac-training/third_party/tensordict
+python -m pip uninstall -y tensordict || true
+
+apt update
+apt install -y build-essential g++
+python -m pip install ninja
+
+python -m pip install -e . --no-build-isolation --no-deps
+
+cd ~/code/NavRL/isaac-training/third_party/rl
+python -m pip install -e . --no-build-isolation --no-deps
+
+</code></pre>
+<pre><code class="language-bash"># Run the navigation node
+conda activate navrl-deploy
+rosrun navigation_runner navigation_node.py
+</code></pre>
+<p><img src="https://raw.githubusercontent.com/zhangrun-HIT/run-notes-assets/main/files/6a/6a183977a183b67f6608f2414ae1b1fe4d8351493d8bdc8d830956ccd362706c.png" alt="1775550641501-86fec8a0-128d-451f-adbf-ee-53d33dfd46c7.png" loading="lazy" decoding="async"></p>
+<h1 id="20261019">2026/10/19</h1>
+<h2 id="对navrlbase迁移到b服务器上继续进行学习">对navrl:base迁移到b服务器上继续进行学习</h2>
+<pre><code class="language-plain">docker run -it \
+    --runtime=nvidia --gpus all \
+    --shm-size=16g \
+    -e "ACCEPT_EULA=Y" --privileged \
+    --network=host \
+    --name navrl-zhangrun \
+    -e "PRIVACY_CONSENT=Y" \
+    -e DISPLAY=$DISPLAY \
+    -e NVIDIA_VISIBLE_DEVICES=all \
+    -e NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics,display \
+    -e QT_X11_NO_MITSHM=1 \
+    -v /tmp/.X11-unix:/tmp/.X11-unix \
+    -v /home/zhangrun/docker/isaac-sim-2023.1.0-hotfix.1/cache/kit:/isaac-sim/kit/cache:rw \
+    -v /home/zhangrun/docker/isaac-sim-2023.1.0-hotfix.1/cache/ov:/root/.cache/ov:rw \
+    -v /home/zhangrun/docker/isaac-sim-2023.1.0-hotfix.1/cache/pip:/root/.cache/pip:rw \
+    -v /home/zhangrun/docker/isaac-sim-2023.1.0-hotfix.1/cache/glcache:/root/.cache/nvidia/GLCache:rw \
+    -v /home/zhangrun/docker/isaac-sim-2023.1.0-hotfix.1/cache/computecache:/root/.nv/ComputeCache:rw \
+    -v /home/zhangrun/docker/isaac-sim-2023.1.0-hotfix.1/logs:/root/.nvidia-omniverse/logs:rw \
+    -v /home/zhangrun/docker/isaac-sim-2023.1.0-hotfix.1/data:/root/.local/share/ov/data:rw \
+    -v /home/zhangrun/docker/isaac-sim-2023.1.0-hotfix.1/documents:/root/Documents:rw \
+    -v /home/${USER}:/root/host_home \
+    -v /home/zhangrun/code:/root/code \
+    -v /mnt/k1928data01:/mnt/k1928data01 \
+	  -v /mnt/k1928data02:/mnt/k1928data02 \
+    navrl:base
+
+    
+</code></pre>
+<p>训练</p>
+<pre><code class="language-plain">350静态障碍0动态障碍
+python training/scripts/train.py \
+  headless=True \
+  env.num_envs=512 \
+  env.num_obstacles=350 \
+  env_dyn.num_obstacles=0 \
+  max_frame_num=5e7 \
+  eval_interval=100 \
+  save_interval=100 \
+  wandb.mode=offline
+</code></pre>
+<p>上传日志</p>
+<pre><code class="language-plain">wandb login
+
+wandb sync \
+  -e zhangrun-hit \
+  -p NavRL \
+  /root/code/NavRL/isaac-training/wandb/offline-run-20261025_193227-b0y8j549
+</code></pre>
+</article><section class="related"><h2>引用本文</h2><ul><li><a href="../b9f5ae4fffed0f8bc80d/">语雀导入索引</a></li><li><a href="../bc696876570d7aa2b424/">项目</a></li></ul></section><section class="comments" aria-labelledby="comments-title"><h2 id="comments-title">评论</h2><p>评论尚未启用。</p></section><footer class="page-foot"><a href="#main">回到顶部</a></footer></div></main>
+<aside class="right-rail"><nav class="outline" aria-label="本文大纲"><h2>本文大纲</h2><a class="depth-2" href="#%E5%88%9B%E5%BB%BA%E5%A5%BD%E4%BA%86navrlbase%E9%95%9C%E5%83%8F">创建好了navrl:base镜像</a><a class="depth-2" href="#%E5%88%9B%E5%BB%BA%E6%96%B0%E7%9A%84%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E6%8A%8Awandb%E6%95%B0%E6%8D%AE%E4%B8%8A%E4%BC%A0">创建新的虚拟环境把wandb数据上传</a><a class="depth-2" href="#%E9%83%A8%E7%BD%B2%E5%88%B0ros-1">部署到ROS 1</a><a class="depth-2" href="#%E5%AF%B9navrlbase%E8%BF%81%E7%A7%BB%E5%88%B0b%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8A%E7%BB%A7%E7%BB%AD%E8%BF%9B%E8%A1%8C%E5%AD%A6%E4%B9%A0">对navrl:base迁移到b服务器上继续进行学习</a></nav></aside></div>
+<dialog id="search"><form method="dialog"><label for="query">搜索知识库</label><button aria-label="关闭搜索">关闭</button></form><input id="query" type="search" placeholder="输入标题或正文关键词" autocomplete="off"><ul id="results"></ul></dialog>
+</body></html>
