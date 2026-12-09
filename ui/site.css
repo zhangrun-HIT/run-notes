@@ -51,6 +51,54 @@ kbd { color: var(--muted); font-size: .75rem; border: 1px solid var(--line); bor
 .sidebar a:hover, .sidebar summary:hover, .sidebar [aria-current] { background: var(--low); color: var(--accent); }
 .sidebar [aria-current] { font-weight: 700; }
 main { min-width: 0; scroll-margin-top: 4.8rem; }
+.reading-tabs[hidden] { display: none; }
+.reading-tabs {
+  position: sticky;
+  top: 4.1rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  overflow-x: auto;
+  padding: .35rem .63rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  scrollbar-width: thin;
+}
+.reading-tab {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  max-width: min(14rem, 75vw);
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--rail);
+}
+.reading-tab:has([aria-current="page"]) {
+  border-color: var(--accent);
+  background: var(--low);
+}
+.reading-tab a, .reading-tab button { font-size: .875rem; }
+.reading-tab a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: none;
+  padding: .23rem .55rem;
+}
+.reading-tab button {
+  flex: none;
+  border: 0;
+  border-radius: .25rem;
+  padding: .1rem .48rem;
+  margin-inline-end: .12rem;
+  background: transparent;
+  color: var(--muted);
+}
+.reading-tab button:hover { color: var(--accent); background: var(--low); }
+.reading-tab :focus-visible { outline-offset: -2px; }
+.has-reading-tabs .content [id] { scroll-margin-top: 7.5rem; }
 .reading { max-width: 56rem; margin: 0 auto; padding: 2.6rem clamp(1.4rem, 4vw, 4rem); }
 .breadcrumbs { color: var(--muted); display: flex; flex-wrap: wrap; gap: .5rem; font-size: .875rem; }
 .breadcrumbs span::before { content: '/'; margin-right: .5rem; color: var(--muted); }
